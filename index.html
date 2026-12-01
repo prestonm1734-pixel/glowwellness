@@ -7,12 +7,13 @@
 <meta name="description" content="Morning greens, 3 PM clarity, and night magnesium. A 24-hour cortisol ritual with zero caffeine and zero melatonin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --oat:#FAF7F2; --white:#FFFFFF; --apricot:#F4B89A; --apricot-soft:#FBE3D6;
+    --oat:#FAF7F2; --white:#FFFFFF; --apricot:#F4B89A; --apricot-soft:#FBE3D6; --apricot-deep:#D9875F;
     --espresso:#231F20; --muted:#6B6462; --line:#E9E2D8;
     --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --mono:"DM Mono", ui-monospace, monospace;
     --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --radius:18px; --max:1180px;
   }
@@ -37,58 +38,120 @@
   .btn.block{width:100%}
   .btn.sm{padding:12px 20px;font-size:11.5px}
 
-  /* Top bar */
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
-  .wordmark{grid-column:2;font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.02em;text-decoration:none}
-  .topbar .btn{grid-column:3;justify-self:end}
-  .announce{background:var(--espresso);color:var(--oat);text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px}
+  /* ---------- Announcement marquee ---------- */
+  .announce{background:var(--apricot);color:var(--espresso);overflow:hidden;white-space:nowrap;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;height:46px;display:flex;align-items:center}
+  .marquee{display:flex;width:max-content;animation:marq 45s linear infinite}
+  .marquee span{padding:0 34px;display:inline-flex;align-items:center;gap:12px}
+  .marquee span::before{content:"✦";font-size:10px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
 
-  /* Hero */
-  .hero{padding:56px 0 96px;background:var(--oat)}
-  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
-  .bundle{position:relative;background:var(--white);border-radius:28px;padding:48px 24px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;position:sticky;top:96px}
-  .bundle figure{position:relative;text-align:center}
-  .bundle img{width:100%;height:auto;mix-blend-mode:multiply}
-  .bundle figure:nth-child(2) img{transform:scale(1.08)}
-  .bundle figcaption{margin-top:14px}
-  .bundle .tag{display:inline-block;border:1px solid var(--apricot);background:var(--white);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  .bundle .pname{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
-  .bundle-note{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  /* ---------- Header ---------- */
+  .wrap-wide{max-width:1360px;margin:0 auto;padding:0 32px}
+  .topbar{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+  .topbar .wrap-wide{display:flex;align-items:center;gap:48px;height:86px}
+  .wordmark{font-family:var(--serif);font-weight:600;font-size:42px;letter-spacing:-.035em;text-decoration:none;line-height:1}
+  .nav{display:flex;gap:34px;font-size:17px}
+  .nav a{text-decoration:none}
+  .nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+  .topbar .btn{margin-left:auto}
 
-  .buy h1{margin:14px 0 16px}
-  .stars{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
-  .stars b{color:var(--espresso);letter-spacing:2px}
-  .claims{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
-  .claims .pill{background:var(--white);border:1px solid var(--line)}
+  /* ---------- Hero ---------- */
+  .hero{padding:0 0 100px;background:var(--white)}
+  .crumbs{font-size:15px;color:var(--muted);padding:24px 0 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--espresso)}
+  .crumbs .here{color:var(--espresso)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:72px;align-items:start}
 
-  .offer-bar{background:var(--apricot-soft);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:14px}
-  .plan{display:block;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--white);margin-bottom:14px;cursor:pointer;transition:border-color .2s, box-shadow .2s;overflow:hidden}
+  /* Gallery */
+  .gallery{position:sticky;top:110px}
+  .stage{display:grid;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#FFF8F2 0%,#FBE6DA 55%,#F7D2BE 100%)}
+  .view{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s}
+  .view.active{opacity:1;visibility:visible}
+  .promo{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 6% 34px}
+  .leaf{position:absolute;color:var(--apricot-deep);opacity:.38;width:16%;pointer-events:none}
+  .leaf.l1{left:-2%;top:6%;transform:rotate(-18deg)}
+  .leaf.l2{right:-1%;top:34%;transform:scaleX(-1) rotate(-10deg)}
+  .leaf.l3{left:4%;bottom:4%;transform:rotate(-40deg);width:11%}
+  .offer-pill{background:var(--espresso);color:var(--oat);font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:999px;position:relative}
+  .promo h2{font-weight:400;font-size:clamp(28px,3.2vw,48px);line-height:1.05;margin:16px 0 6px;position:relative}
+  .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;margin:4px 0 0;position:relative}
+  .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
+  .trio img:nth-child(2){width:41%;position:relative;z-index:1}
+  .seal{position:absolute;right:2%;top:2.5%;width:clamp(58px,7.4vw,106px);transform:rotate(12deg);z-index:2;filter:drop-shadow(0 6px 14px rgba(35,31,32,.18))}
+  .split{display:inline-flex;border-radius:999px;overflow:hidden;border:2px solid var(--apricot-deep);font-size:clamp(14px,1.6vw,21px);margin-top:4px;position:relative;background:#fff}
+  .split b{background:var(--espresso);color:var(--oat);padding:10px 24px;font-weight:500;letter-spacing:.02em}
+  .split span{padding:10px 24px}
+  .kit-head{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.5vw,36px);margin:14px 0 14px;position:relative}
+  .promo-gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:520px;position:relative;font-size:clamp(12px,1.05vw,14px);line-height:1.3;text-align:left}
+  .promo-gifts div{border-left:2px solid var(--apricot);padding-left:10px}
+  .promo-gifts s{display:block;font-weight:600;color:#8A4A2C;margin-top:3px}
+  .solo{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 10%;text-align:center}
+  .solo img{width:78%;mix-blend-mode:multiply}
+  .solo .tag{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#fff;border:1px solid var(--apricot);border-radius:999px;padding:8px 14px}
+  .solo p{max-width:380px;color:var(--muted);font-size:15px;margin-top:12px}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  .thumb{aspect-ratio:1;border:1.5px solid var(--line);border-radius:12px;background:var(--oat);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .thumb img{width:100%;mix-blend-mode:multiply}
+  .thumb.bundle img{width:44%;margin:0 -6%}
+  .thumb.active{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
+
+  /* Buy box */
+  .badge{display:inline-flex;gap:8px;align-items:center;background:var(--apricot);font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:4px}
+  .ptitle{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,64px);letter-spacing:-.03em;line-height:1.02;margin:18px 0 16px}
+  .rating{display:flex;align-items:center;gap:12px;font-size:16.5px;flex-wrap:wrap}
+  .rating .st{color:var(--apricot-deep);font-size:21px;letter-spacing:3px;line-height:1}
+  .rating a{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+  .for{margin-top:14px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .for i{width:6px;height:6px;border-radius:50%;background:var(--apricot-deep);display:inline-block}
+  .pdesc{font-size:19px;line-height:1.6;margin:24px 0 22px}
+  .benefits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-bottom:30px;font-size:15px;font-weight:500}
+  .benefits li{display:flex;gap:10px;align-items:flex-start}
+  .ck{flex:none;width:20px;height:20px;margin-top:2px;color:var(--apricot-deep)}
+  .opt-label{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);border-radius:10px;padding:5px;display:inline-flex;background:#fff;font-weight:600;font-size:16px}
+  .chip span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:7px}
+  .chip.on{border-color:var(--espresso)}
+  .chip.on span{background:var(--espresso);color:var(--oat)}
+  .chip .ck{color:var(--apricot);margin:0;width:18px;height:18px}
+  .flavor-note{font-style:italic;color:var(--muted);font-size:15px;margin:12px 0 34px}
+
+  .plan{position:relative;display:block;border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-bottom:16px;cursor:pointer;padding:22px 24px;transition:border-color .2s,box-shadow .2s}
   .plan input{position:absolute;opacity:0;pointer-events:none}
-  .plan-head{display:none;background:var(--espresso);color:var(--oat);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:10px 20px}
-  .plan.featured .plan-head{display:block}
-  .plan-body{padding:20px 22px}
-  .plan-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .radio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--espresso);flex:none;margin-top:3px;display:grid;place-items:center}
-  .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--espresso);transform:scale(0);transition:transform .15s}
-  .plan-title{flex:1;font-weight:600;font-size:17px}
-  .price{font-family:var(--serif);font-size:28px;font-weight:500;margin-top:4px}
-  .price s{font-family:var(--sans);font-size:15px;color:var(--muted);margin-left:6px}
-  .per{font-size:13px;color:var(--muted)}
-  .plan-details{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-  .plan ul{list-style:none;font-size:14.5px}
-  .plan li{padding:5px 0 5px 22px;position:relative}
-  .plan li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--apricot)}
-  .plan li b{font-weight:600}
-  .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-  .kit div{background:var(--oat);border-radius:12px;padding:10px 6px;text-align:center;font-size:11.5px;line-height:1.35}
-  .kit img{height:64px;width:auto;margin:0 auto 6px;mix-blend-mode:multiply}
-  .kit .big{font-family:var(--serif);font-size:22px;height:64px;display:grid;place-items:center;margin-bottom:6px}
-  .plan:has(input:checked){border-color:var(--apricot);box-shadow:0 0 0 3px var(--apricot-soft)}
-  .plan:has(input:checked) .radio::after{transform:scale(1)}
+  .ribbon{position:absolute;top:-15px;right:22px;background:var(--espresso);color:var(--oat);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border-radius:6px}
+  .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .plan-name{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;flex-wrap:wrap}
+  .radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);flex:none;transition:border .15s}
+  .save{background:var(--apricot-soft);color:#8A4A2C;border:1px solid var(--apricot);font:600 11.5px/1 var(--sans);letter-spacing:.1em;padding:6px 10px;border-radius:999px;text-transform:uppercase}
+  .price{font-family:var(--serif);font-size:36px;font-weight:400;white-space:nowrap;line-height:1}
+  .price s{font-family:var(--sans);font-size:16px;color:var(--muted);margin-left:4px}
+  .price small{font-family:var(--sans);font-size:16px}
+  .plan-sub{display:flex;justify-content:space-between;font-size:14.5px;margin-top:8px;gap:12px;padding-left:36px;flex-wrap:wrap}
+  .plan-sub b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px}
+  .plan-details{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  .plan-details ul{list-style:none;font-size:16px}
+  .plan-details li{display:flex;gap:12px;padding:5px 0}
+  .plan-details li .ck{color:var(--espresso)}
+  .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;background:var(--oat);border-radius:14px;padding:12px}
+  .gift{background:#fff;border-radius:10px;padding:10px 8px;text-align:center;font-size:12.5px;line-height:1.3}
+  .gift img{height:74px;width:auto;margin:0 auto 6px;mix-blend-mode:multiply}
+  .gift .ship{height:74px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;margin-bottom:6px}
+  .gift s{display:block;font-weight:600;color:#8A4A2C;margin-top:2px}
+  .gift-total{text-align:center;font-size:13.5px;margin-top:10px;color:var(--muted)}
+  .gift-total b{color:var(--espresso)}
+  .plan:has(input:checked){border-color:var(--espresso);box-shadow:0 0 0 1px var(--espresso)}
+  .plan:has(input:checked) .radio{border:7px solid var(--espresso)}
   .plan:has(input:checked) .plan-details{display:block}
-  .plan:focus-within{outline:2px solid var(--espresso);outline-offset:2px}
-  .assure{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:14px}
+  .plan:focus-within{outline:2px solid var(--apricot-deep);outline-offset:3px}
+  .cta{width:100%;height:66px;font-size:15px;margin-top:6px}
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;font-size:13px;text-align:center;color:var(--muted)}
+  .trust div{border-right:1px solid var(--line);padding:2px 6px}
+  .trust div:last-child{border:0}
+  .trust b{display:block;color:var(--espresso);font-weight:600;font-size:13.5px}
+  .guarantee{margin-top:20px;background:var(--oat);border-radius:14px;padding:16px 18px;font-size:14px;display:flex;gap:14px;align-items:center}
+  .guarantee .g90{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--espresso);display:grid;place-items:center;font-family:var(--serif);font-size:20px;line-height:.9;text-align:center}
+  .guarantee .g90 small{display:block;font:500 8px var(--mono);letter-spacing:.1em}
 
   /* Ritual */
   .ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
@@ -147,141 +210,241 @@
   footer .wordmark{font-size:26px;display:inline-block;margin-bottom:16px;color:var(--espresso)}
   footer p{max-width:720px;margin:8px auto}
 
-  /* Sticky mobile CTA */
-  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--white);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:14px;transform:translateY(110%);transition:transform .3s}
+  /* ---------- Sticky bottom bar (all sizes) ---------- */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(35,31,32,.07);transform:translateY(110%);transition:transform .3s;padding-bottom:env(safe-area-inset-bottom)}
   .sticky-cta.show{transform:none}
-  .sticky-cta .txt{flex:1;font-size:13px;line-height:1.3}
-  .sticky-cta .txt b{display:block;font-size:15px}
+  .sticky-inner{max-width:1360px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:18px}
+  .sticky-thumb{width:68px;height:68px;flex:none;border-radius:12px;background:radial-gradient(120% 90% at 50% 10%,#FFF8F2,#F7D2BE);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:4px}
+  .sticky-thumb img{width:46%;margin:0 -7%;mix-blend-mode:multiply}
+  .sticky-name{flex:1;font-weight:500;font-size:17px;line-height:1.3}
+  .sticky-name small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
+  .sticky-select{border:1.5px solid var(--espresso);border-radius:12px;padding:12px 44px 12px 16px;font:600 15px var(--sans);color:var(--espresso);appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23231F20'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+  .sticky-cta .btn{padding:17px 28px}
 
+  @media (max-width: 1080px){ .nav{display:none} }
   @media (max-width: 960px){
     section{padding:72px 0}
+    .hero{padding-bottom:72px}
     .hero-grid{grid-template-columns:1fr;gap:32px}
-    .bundle{position:relative;top:0;padding:32px 12px 24px}
+    .gallery{position:relative;top:0}
     .ritual-grid,.reviews{grid-template-columns:1fr}
     .timeline{grid-template-columns:1fr;gap:40px}
     .timeline::before{display:none}
-    .sticky-cta{display:flex}
+    .sticky-name{display:none}
+    .sticky-select{flex:1;min-width:0}
   }
   @media (max-width: 640px){
-    .wrap{padding:0 16px}
-    .topbar .wrap{grid-template-columns:auto 1fr;height:62px}
-    .wordmark{grid-column:1;font-size:28px}
-    .topbar .btn{grid-column:2;padding:11px 16px;font-size:10.5px}
-    .bundle .tag{font-size:9.5px;padding:5px 8px;letter-spacing:.1em}
-    .bundle .pname{font-size:12px}
-    .kit{grid-template-columns:repeat(2,1fr)}
+    .wrap,.wrap-wide{padding:0 16px}
+    .announce{font-size:11.5px;height:38px}
+    .topbar .wrap-wide{height:64px}
+    .wordmark{font-size:32px}
+    .topbar .btn{padding:11px 16px;font-size:10.5px}
+    .crumbs{font-size:13px;padding:14px 0}
+    .promo{padding:28px 4% 24px}
+    .promo h2{font-size:24px}
+    .split b,.split span{padding:8px 14px}
+    .benefits{grid-template-columns:1fr}
+    .pdesc{font-size:17px}
+    .plan{padding:20px 16px}
+    .plan-name{font-size:17px;gap:8px}
+    .price{font-size:30px}
+    .plan-sub{padding-left:0}
+    .ribbon{right:14px;font-size:10.5px}
+    .gift img,.gift .ship{height:56px}
     .compare{overflow-x:auto}
     .compare table{font-size:13px;min-width:520px}
     .compare th,.compare td{padding:14px 10px}
     .card img{height:180px}
+    .sticky-inner{padding:10px 12px;gap:10px}
+    .sticky-thumb{display:none}
+    .sticky-select{font-size:13px;padding:12px 34px 12px 12px;background-position:right 12px center}
+    .sticky-cta .btn{padding:15px 16px;font-size:11px}
   }
 </style>
+
 </head>
 <body>
 
-<div class="announce">Limited time · Free Welcome Kit with your first Ritual order · Free shipping</div>
+<!-- 1. Scrolling announcement bar -->
+<div class="announce" role="region" aria-label="Current offer">
+  <div class="marquee">
+    <span>Limited time: free $88 Welcome Kit with your first Ritual order</span>
+    <span>Zero caffeine · zero melatonin</span>
+    <span>Free shipping on every Ritual</span>
+    <span>90-day money-back guarantee</span>
+    <span>Pause or cancel anytime</span>
+    <span aria-hidden="true">Limited time: free $88 Welcome Kit with your first Ritual order</span>
+    <span aria-hidden="true">Zero caffeine · zero melatonin</span>
+    <span aria-hidden="true">Free shipping on every Ritual</span>
+    <span aria-hidden="true">90-day money-back guarantee</span>
+    <span aria-hidden="true">Pause or cancel anytime</span>
+  </div>
+</div>
 
-<!-- 1. Minimal top bar -->
+<!-- Header -->
 <header class="topbar">
-  <div class="wrap">
+  <div class="wrap-wide">
     <a href="#" class="wordmark" aria-label="Glow home">Glow</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#ritual">The Ritual</a>
+      <a href="#compare">Why Glow</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
     <a href="#buy" class="btn sm">Claim Welcome Kit</a>
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 120 220"><path d="M60 220C58 160 52 100 40 20" stroke="currentColor" stroke-width="3" fill="none"/><path fill="currentColor" d="M54 160C20 150 4 120 0 96c30 4 50 29 54 64zM57 120c33-10 51-38 55-64-30 6-50 32-55 64zM50 90C18 80 6 52 4 28c28 6 44 32 46 62zM44 50C66 38 76 18 78 0 58 6 46 26 44 50z"/></symbol>
+</svg>
+
 <!-- 2. Hero & buy box -->
 <section class="hero" id="buy">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="bundle" aria-label="The Glow 24-hour ritual bundle">
-        <figure>
-          <img src="images/daily-greens.webp" alt="Glow daily greens tub, original zero sugar">
-          <figcaption><span class="tag">Morning</span><span class="pname">daily greens</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies, lion's mane and reishi">
-          <figcaption><span class="tag">3 PM</span><span class="pname">midday clarity</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/night-magnesium.webp" alt="Glow night magnesium, magnesium glycinate capsules">
-          <figcaption><span class="tag">Night</span><span class="pname">night magnesium</span></figcaption>
-        </figure>
-        <p class="bundle-note">One ritual, three moments. Designed to support your rhythm from first light to deep sleep.*</p>
-      </div>
-    </div>
+  <div class="wrap-wide">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#">&larr; Home</a><span>/</span><a href="#">Shop All</a><span>/</span><span class="here">The 24-Hour Ritual</span>
+    </nav>
 
-    <div class="buy">
-      <span class="pill apricot">The Welcome Kit</span>
-      <h1>Calm through the day.<br>Clear at 3 PM.<br>Deep sleep at night.</h1>
-      <div class="stars"><b>★★★★★</b> Loved by women 35–58</div>
-      <div class="claims">
-        <span class="pill">Zero caffeine</span>
-        <span class="pill">Zero melatonin</span>
-        <span class="pill">Zero sugar</span>
-      </div>
-
-      <div class="offer-bar"><b>This month:</b> two full-size products free with your first Ritual order.</div>
-
-      <form id="planForm" onsubmit="return false">
-        <label class="plan featured">
-          <input type="radio" name="plan" value="ritual" checked>
-          <div class="plan-head">Best value · Free Welcome Kit</div>
-          <div class="plan-body">
-            <div class="plan-row">
-              <span class="radio" aria-hidden="true"></span>
-              <div class="plan-title">Monthly Ritual Subscription
-                <div class="price">$59<span class="per">/mo</span> <s>$79</s></div>
-                <div class="per">$1.97 per day · billed every 30 days</div>
-              </div>
-              <span class="pill apricot">Save 25%</span>
+    <div class="hero-grid">
+      <!-- Gallery -->
+      <div class="gallery">
+        <div class="stage">
+          <div class="view promo active" data-view="bundle">
+            <svg class="leaf l1"><use href="#i-leaf"/></svg>
+            <svg class="leaf l2"><use href="#i-leaf"/></svg>
+            <svg class="leaf l3"><use href="#i-leaf"/></svg>
+            <svg class="seal" viewBox="0 0 200 200" aria-label="$88 in free gifts, auto-applied at checkout">
+                <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+                <circle cx="100" cy="100" r="97" fill="#231F20"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#F4B89A" stroke-width="1.2"/>
+                <text font-family="DM Mono, monospace" font-size="13" fill="#FAF7F2" letter-spacing="1"><textPath href="#circ" textLength="470">FREE WELCOME KIT · AUTO-APPLIED AT CHECKOUT ·</textPath></text>
+                <text x="100" y="108" text-anchor="middle" font-family="Fraunces, serif" font-size="46" fill="#F4B89A">$88</text>
+                <text x="100" y="132" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" letter-spacing="2" fill="#FAF7F2">FREE GIFTS</text>
+              </svg>
+            <span class="offer-pill">Welcome offer</span>
+            <h2>The 24-Hour Ritual<br>+ Two Free Gifts</h2>
+            <div class="trio">
+              <img src="images/daily-greens.webp" alt="Glow daily greens">
+              <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
+              <img src="images/night-magnesium.webp" alt="Glow night magnesium">
             </div>
-            <div class="plan-details">
-              <ul>
-                <li><b>Glow daily greens</b>, 30 servings, every month</li>
-                <li><b>FREE Glow midday clarity</b> gummies, 60 count ($42 value)</li>
-                <li><b>FREE Glow night magnesium</b>, 90 capsules ($38 value)</li>
-                <li>Free shipping, pause or cancel anytime</li>
-                <li>90-day money-back guarantee</li>
-              </ul>
-              <div class="kit" aria-label="Included in your Welcome Kit">
-                <div><img src="images/daily-greens.webp" alt="">Daily greens</div>
-                <div><img src="images/midday-clarity.webp" alt="">Midday clarity<br><b>Free</b></div>
-                <div><img src="images/night-magnesium.webp" alt="">Night magnesium<br><b>Free</b></div>
-                <div><span class="big">$0</span>Shipping</div>
-              </div>
+            <div class="split"><b>$59 A MONTH</b><span>$1.97 / DAY</span></div>
+            <div class="kit-head">Free $88 Welcome Kit.</div>
+            <div class="promo-gifts">
+              <div>Midday Clarity Gummies<s>$42 value</s></div>
+              <div>Night Magnesium Capsules<s>$38 value</s></div>
+              <div>Free Shipping, Every Month<s>$8 value</s></div>
             </div>
           </div>
-        </label>
+          <div class="view solo" data-view="greens">
+            <img src="images/daily-greens.webp" alt="Glow daily greens tub">
+            <span class="tag">Morning · daily greens</span>
+            <p>One scoop in water each morning for cortisol calm, less bloat, and radiance.*</p>
+          </div>
+          <div class="view solo" data-view="clarity">
+            <img src="images/midday-clarity.webp" alt="Glow midday clarity gummy jar">
+            <span class="tag">3 PM · midday clarity</span>
+            <p>Two lion's mane + reishi gummies to clear afternoon brain fog without caffeine.*</p>
+          </div>
+          <div class="view solo" data-view="magnesium">
+            <img src="images/night-magnesium.webp" alt="Glow night magnesium bottle">
+            <span class="tag">Night · night magnesium</span>
+            <p>Magnesium glycinate before bed for deep sleep and fewer 3 AM wake-ups.*</p>
+          </div>
+        </div>
+        <div class="thumbs" role="tablist" aria-label="Product images">
+          <button class="thumb bundle active" data-target="bundle" aria-label="Full ritual bundle"><img src="images/daily-greens.webp" alt=""><img src="images/midday-clarity.webp" alt=""><img src="images/night-magnesium.webp" alt=""></button>
+          <button class="thumb" data-target="greens" aria-label="Daily greens"><img src="images/daily-greens.webp" alt=""></button>
+          <button class="thumb" data-target="clarity" aria-label="Midday clarity"><img src="images/midday-clarity.webp" alt=""></button>
+          <button class="thumb" data-target="magnesium" aria-label="Night magnesium"><img src="images/night-magnesium.webp" alt=""></button>
+        </div>
+      </div>
 
-        <label class="plan">
-          <input type="radio" name="plan" value="single">
-          <div class="plan-body">
-            <div class="plan-row">
-              <span class="radio" aria-hidden="true"></span>
-              <div class="plan-title">Single Tub, One-Time Purchase
-                <div class="price">$79</div>
-                <div class="per">Glow daily greens only · 30 servings</div>
-              </div>
+      <!-- Buy box -->
+      <div class="buy">
+        <span class="badge">✦ Best seller</span>
+        <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
+        <!-- PLACEHOLDER: replace rating and review count with real numbers -->
+        <div class="rating"><span class="st" aria-label="5 out of 5 stars">★★★★★</span><a href="#reviews">2,400+</a> verified 5-star reviews</div>
+        <div class="for">Made for women 35–58 <i></i> Zero caffeine <i></i> Zero melatonin</div>
+
+        <p class="pdesc">Glow is a three-step daily ritual for women dealing with stress spikes, the 3 PM crash, and restless nights. Start with <b>daily greens</b> to calm cortisol and debloat, take <b>midday clarity</b> gummies when the fog rolls in, and finish with <b>night magnesium</b> for deep, uninterrupted sleep.*</p>
+
+        <ul class="benefits">
+          <li><svg class="ck"><use href="#i-check"/></svg>Cortisol support, morning to night*</li>
+          <li><svg class="ck"><use href="#i-check"/></svg>Less bloat, more radiance*</li>
+          <li><svg class="ck"><use href="#i-check"/></svg>Clear focus without caffeine*</li>
+          <li><svg class="ck"><use href="#i-check"/></svg>Deep sleep without melatonin*</li>
+        </ul>
+
+        <div class="opt-label">Greens flavor</div>
+        <div class="chips">
+          <span class="chip on"><span><svg class="ck"><use href="#i-check"/></svg>Original · Zero Sugar</span></span>
+        </div>
+        <p class="flavor-note">A light, refreshing green flavor that mixes smooth in water.</p>
+
+        <form id="planForm" onsubmit="return false">
+          <label class="plan">
+            <input type="radio" name="plan" value="ritual" checked>
+            <span class="ribbon">Special welcome offer</span>
+            <div class="plan-top">
+              <div class="plan-name"><span class="radio" aria-hidden="true"></span>Monthly Ritual <span class="save">Save 25%</span></div>
+              <div class="price">$59 <s>$79</s><small>/mo</small></div>
             </div>
+            <div class="plan-sub"><span>Billed $59 every 30 days</span><b>$1.97 / day</b></div>
             <div class="plan-details">
               <ul>
-                <li>One tub of Glow daily greens</li>
-                <li>No Welcome Kit gifts included</li>
-                <li>Standard shipping rates apply</li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span><b>Glow daily greens</b>, 30 servings every month</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span><b>FREE $88 Welcome Kit</b> with your first order</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span>Save 25%, the best price per serving</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span>90-day money-back guarantee</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span>Pause or cancel anytime</span></li>
+              </ul>
+              <div class="gifts">
+                <div class="gift"><img src="images/midday-clarity.webp" alt="">Midday Clarity<s>$42</s></div>
+                <div class="gift"><img src="images/night-magnesium.webp" alt="">Night Magnesium<s>$38</s></div>
+                <div class="gift"><span class="ship">$0</span>Shipping<s>$8</s></div>
+              </div>
+              <p class="gift-total">Your Welcome Kit: <b>$88 in free gifts</b>, added automatically</p>
+            </div>
+          </label>
+
+          <label class="plan">
+            <input type="radio" name="plan" value="single">
+            <div class="plan-top">
+              <div class="plan-name"><span class="radio" aria-hidden="true"></span>One-Time Purchase</div>
+              <div class="price">$79</div>
+            </div>
+            <div class="plan-sub"><span>Glow daily greens only · 30 servings</span><b>$2.63 / day</b></div>
+            <div class="plan-details">
+              <ul>
+                <li><svg class="ck"><use href="#i-check"/></svg><span>One tub of Glow daily greens</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span>No Welcome Kit gifts · standard shipping</span></li>
               </ul>
             </div>
-          </div>
-        </label>
+          </label>
 
-        <button class="btn block" id="ctaBtn" type="submit">Claim Your Welcome Kit</button>
-      </form>
-      <div class="assure"><span>Free shipping</span><span>·</span><span>Cancel anytime</span><span>·</span><span>90-day guarantee</span></div>
+          <button class="btn cta" id="ctaBtn" type="submit">Claim My Welcome Kit · $59</button>
+        </form>
+
+        <div class="trust">
+          <div><b>Free shipping</b>on every Ritual</div>
+          <div><b>Cancel anytime</b>no fees, no calls</div>
+          <div><b>90-day guarantee</b>love it or refund</div>
+        </div>
+        <div class="guarantee">
+          <span class="g90">90<small>DAYS</small></span>
+          <span><b>Try the full ritual risk-free.</b> If Glow isn't for you within 90 days, we'll refund your order.</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 3. 24-hour ritual -->
-<section class="bg-white">
+<section class="bg-white" id="ritual">
   <div class="wrap center">
     <span class="eyebrow">The 24-Hour Ritual</span>
     <h2>Three moments. One steady rhythm.</h2>
@@ -313,7 +476,7 @@
 </section>
 
 <!-- 4a. Comparison -->
-<section class="bg-oat">
+<section class="bg-oat" id="compare">
   <div class="wrap center">
     <span class="eyebrow">Why the system</span>
     <h2>One ritual, not a shelf full of bottles.</h2>
@@ -366,7 +529,7 @@
 </section>
 
 <!-- 4c. Reviews (placeholder copy: replace with verified customer reviews before launch) -->
-<section class="bg-oat">
+<section class="bg-oat" id="reviews">
   <div class="wrap center">
     <span class="eyebrow">Reviews</span>
     <h2>From women who were tired of being tired.</h2>
@@ -391,7 +554,7 @@
 </section>
 
 <!-- FAQ -->
-<section class="bg-white">
+<section class="bg-white" id="faq">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
     <div class="faq">
@@ -420,23 +583,40 @@
   <p>© 2026 Glow</p>
 </footer>
 
-<!-- Sticky mobile CTA -->
+<!-- Sticky bottom bar -->
 <div class="sticky-cta" id="stickyCta">
-  <div class="txt"><b>Free Welcome Kit</b><span id="stickyPrice">Ritual · $59/mo</span></div>
-  <a href="#buy" class="btn sm">Claim Kit</a>
+  <div class="sticky-inner">
+    <div class="sticky-thumb" aria-hidden="true"><img src="images/daily-greens.webp" alt=""><img src="images/midday-clarity.webp" alt=""><img src="images/night-magnesium.webp" alt=""></div>
+    <div class="sticky-name">Glow: The 24-Hour Ritual<small>+ Free $88 Welcome Kit</small></div>
+    <select class="sticky-select" id="stickySelect" aria-label="Choose plan">
+      <option value="ritual">Monthly Ritual (Save 25%) · $59</option>
+      <option value="single">One-Time Purchase · $79</option>
+    </select>
+    <a href="#buy" class="btn" id="stickyBtn">Claim Kit</a>
+  </div>
 </div>
 
 <script>
   const btn = document.getElementById('ctaBtn');
-  const sp = document.getElementById('stickyPrice');
-  document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', e => {
-    const ritual = e.target.value === 'ritual';
-    btn.textContent = ritual ? 'Claim Your Welcome Kit' : 'Add to Cart · $79';
-    sp.textContent = ritual ? 'Ritual · $59/mo' : 'Single tub · $79';
+  const sel = document.getElementById('stickySelect');
+  const sBtn = document.getElementById('stickyBtn');
+  function setPlan(v){
+    document.querySelector(`input[name="plan"][value="${v}"]`).checked = true;
+    sel.value = v;
+    btn.textContent = v === 'ritual' ? 'Claim My Welcome Kit · $59' : 'Add to Cart · $79';
+    sBtn.textContent = v === 'ritual' ? 'Claim Kit' : 'Add to Cart';
+  }
+  document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', e => setPlan(e.target.value)));
+  sel.addEventListener('change', e => setPlan(e.target.value));
+
+  document.querySelectorAll('.thumb').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.thumb').forEach(x => x.classList.toggle('active', x === t));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === t.dataset.target));
   }));
+
   const sticky = document.getElementById('stickyCta');
-  const hero = document.getElementById('buy');
-  new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting), {threshold: 0.05}).observe(hero);
+  new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(btn);
 </script>
+
 </body>
 </html>
