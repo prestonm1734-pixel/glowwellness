@@ -116,9 +116,12 @@
   .stat-pills li{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line-strong);border-radius:999px;padding:4px 14px 4px 4px;font-size:12.5px;font-weight:500}
   .stat-pills b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--espresso);color:var(--white);font-family:var(--display);font-size:13px;font-weight:600}
   .stat-pills span{color:var(--muted);font-weight:400}
-  .fix-pills{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 26px}
-  .fix-pills li{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-size:12.5px;transition:border-color .2s,transform .2s}
-  .fix-pills li:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .fix-pills{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .fix-pills button{width:100%;display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font:inherit;font-size:12.5px;color:inherit;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s}
+  .fix-pills button:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .fix-pills button.on{border-color:var(--cranberry);box-shadow:0 0 0 1px var(--cranberry)}
+  .fix-pills button.on b{background:var(--cranberry);color:var(--white)}
+  .fix-pills button.on .ck{color:var(--white)}
   .fix-pills s{flex:1;color:var(--muted);text-decoration-color:rgba(122,18,32,.55);text-decoration-thickness:1.5px;white-space:nowrap}
   .fix-pills .to{color:#B9AEAA;font-size:12px}
   .fix-pills b{display:inline-flex;align-items:center;gap:5px;background:#F8E6E4;color:var(--cranberry-dark);border-radius:999px;padding:6px 12px 6px 9px;font-weight:600;white-space:nowrap}
@@ -164,6 +167,25 @@
   .plan:has(input:checked) .plan-details{display:block}
   .plan:focus-within{outline:2px solid var(--gold);outline-offset:3px}
   .cta{width:100%;height:52px;font-size:12px;margin-top:4px}
+
+  .fix-answer{min-height:20px;margin:10px 2px 24px;font-size:12.5px;font-weight:500}
+  .fix-answer .hint{color:var(--muted);font-weight:400}
+  .fix-answer i{font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--cranberry);border-radius:999px;padding:4px 8px;margin-right:8px}
+  .kit-badge{display:flex;align-items:center;gap:14px;margin:16px 0 18px}
+  .laurel{flex:none;display:flex;align-items:center;gap:6px;color:var(--gold)}
+  .laurel svg{width:16px;height:48px;flex:none}
+  .laurel svg.flip{transform:scaleX(-1)}
+  .laurel span{font-family:var(--display);font-weight:500;font-size:13.5px;line-height:1.1;text-align:center;letter-spacing:-.01em;color:var(--espresso)}
+  .kit-points{list-style:none;font-size:12.5px;line-height:1.55;color:var(--muted);border-left:1px solid var(--line-strong);padding-left:14px}
+  .kit-points b{color:var(--espresso);font-weight:600}
+
+  /* Focus a step on the hero image */
+  .trio img,.specs div,.arc-pt{transition:opacity .3s,filter .3s,transform .3s}
+  .promo[data-focus] .trio img,.promo[data-focus] .specs div,.promo[data-focus] .arc-pt{opacity:.28;filter:grayscale(.5)}
+  .promo[data-focus="1"] .trio img:nth-child(1),.promo[data-focus="2"] .trio img:nth-child(2),.promo[data-focus="3"] .trio img:nth-child(3),
+  .promo[data-focus="1"] .specs div:nth-child(1),.promo[data-focus="2"] .specs div:nth-child(2),.promo[data-focus="3"] .specs div:nth-child(3),
+  .promo[data-focus="1"] .arc-pt:nth-of-type(1),.promo[data-focus="2"] .arc-pt:nth-of-type(2),.promo[data-focus="3"] .arc-pt:nth-of-type(3){opacity:1;filter:none}
+  .promo[data-focus="1"] .trio img:nth-child(1),.promo[data-focus="2"] .trio img:nth-child(2),.promo[data-focus="3"] .trio img:nth-child(3){transform:translateY(-6px)}
 
   /* Price clarity + billing + guarantee */
   .due{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px 0;font-size:13px;font-weight:600}
@@ -355,6 +377,7 @@
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
     .fix-pills{grid-template-columns:1fr}
+    .kit-points{font-size:12px}
     .stat-pills{gap:6px}
     .stat-pills li{font-size:12px;padding-right:11px}
     .promo .garland{width:30%}
@@ -419,6 +442,7 @@
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-dcheck" viewBox="0 0 24 24"><path d="M2.5 12.5l4.5 4.5L17 6.5M11 16l1 1L21.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="laurel" viewBox="6 4 22 64"><g fill="currentColor"><ellipse cx="25.0" cy="59.6" rx="2.6" ry="6" transform="rotate(230 25.0 59.6)"/><ellipse cx="17.1" cy="53.9" rx="2.6" ry="6" transform="rotate(252 17.1 53.9)"/><ellipse cx="11.9" cy="45.7" rx="2.6" ry="6" transform="rotate(273 11.9 45.7)"/><ellipse cx="10.0" cy="36.2" rx="2.6" ry="6" transform="rotate(294 10.0 36.2)"/><ellipse cx="11.7" cy="26.7" rx="2.6" ry="6" transform="rotate(316 11.7 26.7)"/><ellipse cx="16.8" cy="18.4" rx="2.6" ry="6" transform="rotate(338 16.8 18.4)"/><ellipse cx="24.6" cy="12.6" rx="2.6" ry="6" transform="rotate(359 24.6 12.6)"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="garland" viewBox="-20 -30 380 320">
 <path d="M0,10Q150,40 330,30M0,60Q110,140 250,210M10,0Q60,110 90,260M120,40Q200,90 230,150M150,30Q230,0 290,-10M40,100Q30,180 10,250" stroke="#5B3A22" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -533,6 +557,14 @@
         <!-- PLACEHOLDER: replace rating and review count with real numbers -->
         <div class="proof"><span class="st" aria-label="5 out of 5 stars">★★★★★</span><b>4.9</b> from <a href="#reviews">2,400+ reviews</a><span class="sep"></span>Made for women 35–58</div>
 
+        <div class="kit-badge">
+          <div class="laurel"><svg aria-hidden="true"><use href="#laurel"/></svg><span>Holiday<br>Welcome Kit</span><svg class="flip" aria-hidden="true"><use href="#laurel"/></svg></div>
+          <ul class="kit-points">
+            <li><b>2 full-size gifts, free</b> ($90 value)</li>
+            <li>Free shipping · Ends Dec 25</li>
+          </ul>
+        </div>
+
         <span class="eyebrow-pill">Limited Holiday Welcome Kit</span>
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
         <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.*</p>
@@ -545,11 +577,12 @@
         </ul>
         <p class="opt-label">What Glow helps with*</p>
         <ul class="fix-pills">
-          <li><s>Stressed mornings</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel calmer</b></li>
-          <li><s>Bloated belly</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel lighter</b></li>
-          <li><s>3 PM brain fog</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Think clearer</b></li>
-          <li><s>Up at 3 AM</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Sleep deeper</b></li>
+          <li><button type="button" data-step="1"><s>Stressed mornings</s><span class="to" aria-hidden="true">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel calmer</b></button></li>
+          <li><button type="button" data-step="1"><s>Bloated belly</s><span class="to" aria-hidden="true">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel lighter</b></button></li>
+          <li><button type="button" data-step="2"><s>3 PM brain fog</s><span class="to" aria-hidden="true">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Think clearer</b></button></li>
+          <li><button type="button" data-step="3"><s>Up at 3 AM</s><span class="to" aria-hidden="true">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Sleep deeper</b></button></li>
         </ul>
+        <p class="fix-answer" id="fixAnswer" aria-live="polite"><span class="hint">Tap a problem to see which step helps.</span></p>
 
         <div class="countdown" id="countdown">
           <span>Holiday deal ends Dec 25</span>
@@ -922,6 +955,24 @@
   document.querySelectorAll('.thumb').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.thumb').forEach(x => x.classList.toggle('active', x === t));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === t.dataset.target));
+  }));
+
+  // Tap a problem -> highlight the step that helps
+  const STEPS = {
+    1: '<i>Step 1 · 7 AM</i>Daily Greens helps with this.*',
+    2: '<i>Step 2 · 3 PM</i>Midday Clarity helps with this.*',
+    3: '<i>Step 3 · 9 PM</i>Night Magnesium helps with this.*'
+  };
+  const promo = document.querySelector('.promo');
+  const answer = document.getElementById('fixAnswer');
+  document.querySelectorAll('.fix-pills button').forEach(b => b.addEventListener('click', () => {
+    const wasOn = b.classList.contains('on');
+    document.querySelectorAll('.fix-pills button').forEach(x => x.classList.remove('on'));
+    if (wasOn) { delete promo.dataset.focus; answer.innerHTML = '<span class="hint">Tap a problem to see which step helps.</span>'; return; }
+    b.classList.add('on');
+    document.querySelector('.thumb[data-target="bundle"]').click();
+    promo.dataset.focus = b.dataset.step;
+    answer.innerHTML = STEPS[b.dataset.step];
   }));
 
   const sticky = document.getElementById('stickyCta');
