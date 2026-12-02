@@ -13,7 +13,7 @@
     --oat:#FAF7F2; --blush:#FBF1EA; --white:#FFFFFF;
     --apricot:#F4B89A; --apricot-soft:#FBE3D6;
     --espresso:#1A1617; --muted:#6B6260; --line:#EDE2D8;
-    --cranberry:#7A1220; --cranberry-dark:#560A14; --hero:#F8F1EC; --line-strong:#DCCFC6;
+    --cranberry:#6D1F40; --cranberry-dark:#4E1530; --hero:#F8F1EC; --line-strong:#DCCFC6;
     --gold:#C9A050; --gold-light:#F5E6C4; --gold-text:#7A5A1C;
     --display:"Inter Tight", "Inter", system-ui, sans-serif;
     --brand:"Fraunces", Georgia, serif;
@@ -93,9 +93,9 @@
   .promo h2{font-size:clamp(28px,3vw,44px);line-height:1;margin:18px 0 8px;color:var(--espresso);letter-spacing:-.035em}
   .trio-wrap{position:relative;width:92%;margin-top:30px;padding-top:9%}
   .arc{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
-  .arc-line{fill:none;stroke:#B5583C;stroke-width:1;stroke-dasharray:2 5;opacity:.6}
-  .arc-pt circle{fill:var(--white);stroke:#B5583C;stroke-width:1.5}
-  .arc-pt text{font:500 13px var(--mono);fill:#B5583C;text-anchor:middle;letter-spacing:.06em}
+  .arc-line{fill:none;stroke:var(--cranberry);stroke-width:1;stroke-dasharray:2 5;opacity:.6}
+  .arc-pt circle{fill:var(--white);stroke:var(--cranberry);stroke-width:1.5}
+  .arc-pt text{font:500 13px var(--mono);fill:var(--cranberry);text-anchor:middle;letter-spacing:.06em}
   .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
   .trio::after{content:"";position:absolute;left:6%;right:6%;bottom:3%;height:18px;background:radial-gradient(ellipse at center,rgba(35,31,32,.22),transparent 70%);z-index:-1}
   .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
@@ -113,13 +113,13 @@
 
   /* Buy box: spec capsule + problem/result card */
   #countdown{white-space:nowrap}
-  .for-who{font-size:15px;font-weight:600;color:#B5583C;margin:-4px 0 12px;letter-spacing:-.01em}
+  .for-who{font-size:15px;font-weight:600;color:var(--cranberry);margin:-4px 0 12px;letter-spacing:-.01em}
   .bubbles{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:20px 0 0}
   .bubbles > *{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid #E8DCD8;border-radius:999px;padding:9px 18px 9px 14px;font:600 14px/1.25 var(--sans);letter-spacing:-.01em;color:var(--espresso);text-align:left}
   .bubbles button{cursor:pointer;transition:border-color .2s,background .2s}
   .bubbles button:hover{border-color:#C9B8B2}
   .bubbles button.on{background:var(--espresso);border-color:var(--espresso);color:var(--white)}
-  .bubbles .ck{width:15px;height:15px;margin:0;color:#B5583C;flex:none}
+  .bubbles .ck{width:15px;height:15px;margin:0;color:var(--cranberry);flex:none}
   .bubbles button.on .ck{color:var(--apricot)}
 
   /* Buy box */
@@ -232,7 +232,7 @@
   .daystrip li:nth-child(5){background:var(--espresso);border-color:var(--espresso);color:var(--oat)}
   .daystrip time{font-size:13px;font-weight:600;color:var(--cranberry);letter-spacing:-.005em}
   .daystrip li:nth-child(n+4) time{color:var(--apricot)}
-  .ds-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid rgba(122,18,32,.15);margin:16px 0 0;color:var(--cranberry)}
+  .ds-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid rgba(109,31,64,.15);margin:16px 0 0;color:var(--cranberry)}
   .daystrip li:nth-child(n+4) .ds-ic{background:rgba(255,255,255,.06);border-color:rgba(244,184,154,.3);color:var(--apricot)}
   .ds-ic svg{width:20px;height:20px}
   .daystrip b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em;margin-top:18px}
@@ -241,7 +241,7 @@
   .tried-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px}
   .tried-row .opt-label{margin:0 6px 0 0}
   .nope{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px 6px 7px;font-size:12.5px;font-weight:500;background:var(--white)}
-  .nope svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#F8E6E4;color:var(--cranberry)}
+  .nope svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#F5E6EC;color:var(--cranberry)}
   .nope i{font-style:normal;color:var(--muted);font-weight:400}
 
   /* ---------- How it works: dose chips ---------- */
@@ -354,7 +354,7 @@
   details p{color:var(--muted);margin-top:10px;font-size:14px}
 
   /* ---------- Final CTA ---------- */
-  .final{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#A3252C 0%,var(--cranberry) 45%,var(--cranberry-dark) 100%);color:var(--white);position:relative;overflow:hidden}
+  .final{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#8A2D55 0%,var(--cranberry) 45%,var(--cranberry-dark) 100%);color:var(--white);position:relative;overflow:hidden}
   .final .garland{width:min(34%,380px)}
   .final .eyebrow{color:var(--gold-light)}
   .final h2{color:var(--white);font-size:clamp(30px,3.4vw,46px);position:relative}
