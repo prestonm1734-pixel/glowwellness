@@ -7,7 +7,7 @@
 <meta name="description" content="Feel calm, think clearly, and sleep deep with 3 easy steps. Get 2 free full-size gifts ($90 value) + free shipping before Dec 25.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --oat:#FAF7F2; --blush:#FBF1EA; --white:#FFFFFF;
@@ -17,6 +17,7 @@
     --gold:#C9A050; --gold-light:#F5E6C4; --gold-text:#7A5A1C;
     --display:"Inter Tight", "Inter", system-ui, sans-serif;
     --brand:"Fraunces", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
     --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --max:1180px;
   }
@@ -29,7 +30,7 @@
   .wrap-wide{max-width:1360px;margin:0 auto;padding:0 32px}
   section{padding:88px 0}
   .bg-white{background:var(--white)} .bg-blush{background:var(--blush)}
-  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--cranberry)}
+  .eyebrow{display:inline-block;font:500 10.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cranberry)}
   h1,h2,h3,blockquote,.subhead,.kit-head,.clock b,.g90,.gift .ship,.dot,.card .time{font-variant-numeric:lining-nums}
   h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.08}
   h2{font-size:clamp(26px,2.6vw,36px);margin:10px 0 14px}
@@ -69,20 +70,6 @@
   .garland{position:absolute;width:36%;aspect-ratio:380/320;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(35,31,32,.18))}
   .garland.tl{left:-7%;top:-7%}
   .garland.tr{right:-7%;top:-7%;transform:scaleX(-1)}
-  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 7% 30px}
-  .xmas-pill{background:var(--cranberry);color:var(--white);font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 15px;border-radius:999px;position:relative}
-  .promo h2{font-size:clamp(26px,2.7vw,40px);line-height:1.05;margin:14px 0 4px;position:relative;color:var(--espresso)}
-  .promo h2 span{display:block;font-size:.66em;font-weight:400;color:var(--cranberry);margin-top:6px;letter-spacing:-.015em}
-  .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
-  .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
-  .trio img:nth-child(2){width:41%;position:relative;z-index:1}
-  .split{display:inline-flex;border-radius:999px;overflow:hidden;font-size:clamp(13px,1.3vw,17px);position:relative;background:var(--white);border:1.5px solid var(--gold-light);box-shadow:0 6px 16px -8px rgba(176,134,55,.55)}
-  .split b{background:linear-gradient(135deg,#E9CD8C,#C9A050 60%,#B08637);color:var(--white);padding:8px 22px;font-weight:600;letter-spacing:.04em}
-  .split span{padding:8px 22px;font-weight:500}
-  .kit-head{font-family:var(--display);font-weight:500;letter-spacing:-.025em;font-size:clamp(22px,2.2vw,32px);color:var(--espresso);margin:14px 0 12px;line-height:1.05}
-  .promo-gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:500px;font-size:12px;line-height:1.35;text-align:left}
-  .promo-gifts div{border-left:2px solid var(--gold);padding-left:10px;font-weight:500}
-  .promo-gifts s,.promo-gifts em{display:block;font-weight:700;font-style:normal;color:var(--cranberry);margin-top:3px}
   .solo{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 10% 36px;text-align:center}
   .solo img{width:76%;mix-blend-mode:multiply;position:relative}
   .solo .tag{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--white);color:var(--espresso);border:1px solid var(--line-strong);border-radius:999px;padding:8px 12px;position:relative}
@@ -92,6 +79,52 @@
   .thumb img{width:100%;mix-blend-mode:multiply}
   .thumb.bundle img{width:44%;margin:0 -6%}
   .thumb.active{border-color:var(--cranberry);box-shadow:inset 0 0 0 1px var(--cranberry)}
+
+  /* ---------- Hero image: clinical 24-hour diagram ---------- */
+  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 0;overflow:hidden}
+  .promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(122,18,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(122,18,32,.055) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);pointer-events:none}
+  .promo > *{position:relative}
+  .promo .garland{position:absolute;width:24%;opacity:.95}
+  .promo .garland.tl{left:-5%;top:-5%}
+  .promo .garland.tr{right:-5%;top:-5%}
+  .p-meta{display:flex;justify-content:center;align-items:center;gap:14px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+  .xmas-pill{background:var(--cranberry);color:var(--white);font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .promo h2{font-size:clamp(28px,3vw,44px);line-height:1;margin:18px 0 8px;color:var(--espresso);letter-spacing:-.035em}
+  .p-sub{font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cranberry)}
+  .trio-wrap{position:relative;width:92%;margin-top:30px;padding-top:9%}
+  .arc{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
+  .arc-line{fill:none;stroke:var(--cranberry);stroke-width:1;stroke-dasharray:2 5;opacity:.6}
+  .arc-pt circle{fill:var(--white);stroke:var(--cranberry);stroke-width:1.5}
+  .arc-pt text{font:500 13px var(--mono);fill:var(--cranberry);text-anchor:middle;letter-spacing:.06em}
+  .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
+  .trio::after{content:"";position:absolute;left:6%;right:6%;bottom:3%;height:18px;background:radial-gradient(ellipse at center,rgba(35,31,32,.22),transparent 70%);z-index:-1}
+  .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
+  .trio img:nth-child(2){width:41%;position:relative;z-index:1}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:88%;margin:10px 0 22px;border-top:1px solid rgba(122,18,32,.18)}
+  .specs div{padding:12px 6px 0;display:flex;flex-direction:column;gap:2px}
+  .specs div + div{border-left:1px solid rgba(122,18,32,.12)}
+  .specs i{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:var(--cranberry);margin-bottom:4px}
+  .specs b{font-family:var(--display);font-weight:500;font-size:clamp(13px,1.2vw,16px);letter-spacing:-.015em}
+  .specs span{font-size:11.5px;color:var(--muted)}
+  .offer-band{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--espresso);color:var(--oat);padding:14px 20px}
+  .ob-tag{font:500 9.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--apricot);text-align:left}
+  .ob-main{font-family:var(--display);font-size:clamp(15px,1.5vw,20px);font-weight:500;letter-spacing:-.02em}
+  .ob-price{background:linear-gradient(135deg,#EBD08F,#C9A050 60%,#B08637);color:var(--espresso);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500;white-space:nowrap}
+  .ob-price b{font-weight:700;font-size:13px}
+
+  /* Buy box: stat strip + symptom list */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);margin:18px 0 6px}
+  .stats div{padding:12px 0 11px 14px}
+  .stats div:first-child{padding-left:0}
+  .stats div + div{border-left:1px solid var(--line)}
+  .stats b{display:block;font-family:var(--display);font-weight:500;font-size:26px;line-height:1;letter-spacing:-.03em}
+  .stats b small{font-size:12px;font-weight:500;margin-left:2px;color:var(--muted);letter-spacing:0}
+  .stats span{display:block;margin-top:6px;font:500 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fixes{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin:0 0 24px}
+  .fixes li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .fixes .q{font-size:12.5px;color:var(--muted)}
+  .fixes .a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .fixes .a .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
 
   /* Buy box */
   .proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -109,14 +142,11 @@
   .eyebrow-pill{display:inline-block;background:var(--apricot);color:var(--espresso);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .ptitle{font-size:clamp(28px,2.6vw,38px);line-height:1.06;margin:12px 0 10px;color:var(--espresso);letter-spacing:-.03em}
   .pdesc{font-size:14.5px;line-height:1.6;color:#4A4243;max-width:560px}
-  .claims{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 26px;color:var(--muted);font-size:12.5px;font-weight:500}
-  .claims li{display:flex;align-items:center;gap:6px}
-  .claims .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
   .countdown{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;font-weight:500;padding:10px 0;margin-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .clock{color:var(--muted);font-variant-numeric:tabular-nums}
+  .clock{color:var(--muted);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
   .clock b{color:var(--cranberry);font-weight:600}
   .gift em{display:block;font-style:normal;font-weight:600;color:var(--cranberry);margin-top:2px}
-  .opt-label{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;color:var(--muted)}
+  .opt-label{font:500 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:var(--muted)}
   .flavors{display:flex;gap:8px;margin-bottom:20px}
   .flavor{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--espresso);border-radius:10px;background:var(--white);padding:6px 16px 6px 6px;font-size:13px}
   .flavor img{width:36px;height:36px;object-fit:cover;border-radius:6px;background:var(--blush);mix-blend-mode:multiply}
@@ -125,7 +155,7 @@
 
   .plan{position:relative;display:block;border:1px solid var(--line-strong);border-radius:12px;background:var(--white);margin-bottom:12px;cursor:pointer;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
   .plan input{position:absolute;opacity:0;pointer-events:none}
-  .ribbon{position:absolute;top:-10px;right:16px;background:var(--cranberry);color:var(--white);font:600 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+  .ribbon{position:absolute;top:-10px;right:16px;background:var(--cranberry);color:var(--white);font:500 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
   .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .plan-name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;flex-wrap:wrap;letter-spacing:-.005em}
   .radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #B9AEAA;flex:none;transition:border .15s}
@@ -152,7 +182,7 @@
 
   /* Trust stack under CTA */
   .trust-wrap{margin-top:18px}
-  .trust-label{text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+  .trust-label{text-align:center;font:500 10px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
   .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
   .badges li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:11px;font-weight:600;line-height:1.3}
   .b-ic{width:44px;height:44px;border-radius:50%;background:var(--white);border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--cranberry)}
@@ -187,7 +217,7 @@
   /* ---------- Ritual ---------- */
   .ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
   .card{background:var(--white);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line)}
-  .card .time{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cranberry);font-weight:600}
+  .card .time{font:500 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cranberry)}
   .card img{height:180px;width:auto;margin:16px auto 20px;mix-blend-mode:multiply}
   .card h3{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.015em;text-transform:lowercase}
   .card p{color:var(--muted);font-size:13.5px;margin:8px 0 16px}
@@ -202,7 +232,7 @@
   .tried li b{color:var(--espresso);font-weight:600}
   .day{list-style:none;border-top:1px solid var(--espresso)}
   .day li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .day time{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--cranberry);font-variant-numeric:tabular-nums;padding-top:3px}
+  .day time{font:500 11.5px/1.2 var(--mono);letter-spacing:.04em;color:var(--cranberry);padding-top:4px}
   .day h3{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em}
   .day p{color:var(--muted);font-size:14px;margin-top:4px;max-width:440px}
 
@@ -223,14 +253,14 @@
   .chart-card figcaption{font-size:10.5px;color:var(--muted);margin-top:6px}
   .why-points{list-style:none;margin:22px 0 18px;border-top:1px solid var(--line)}
   .why-points li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .why-points span{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cranberry);padding-top:3px}
+  .why-points span{font:500 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cranberry);padding-top:3px}
   .why-close{font-size:14px;font-weight:600}
 
   /* ---------- Benefits (before / with Glow) ---------- */
   .ba{margin-top:44px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:6px 28px}
   .ba-row{display:grid;grid-template-columns:1fr 40px 1.5fr 150px;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
   .ba-row:last-child{border-bottom:0}
-  .ba-head{padding:14px 0 12px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .ba-head{padding:14px 0 12px;font:500 9.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .ba-head span:nth-child(3){color:var(--cranberry)}
   .before{font-size:14px;color:var(--muted)}
   .arr{color:var(--cranberry);font-size:16px;text-align:center}
@@ -241,15 +271,6 @@
   .mid-cta{text-align:center;margin-top:36px}
   .mid-cta p{font-size:12px;color:var(--muted);margin-top:12px}
 
-  /* Hero image callouts + buy-box benefit tiles */
-  .callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:92%;margin:4px 0 18px;position:relative}
-  .callouts span{justify-self:center;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px 5px 6px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 4px 10px -6px rgba(35,31,32,.25)}
-  .callouts i{font-style:normal;background:var(--cranberry);color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 7px}
-  .fixes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 12px}
-  .fix{display:flex;gap:10px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
-  .fix .ck{width:18px;height:18px;margin:0;padding:3px;border-radius:50%;background:var(--hero);color:var(--cranberry);flex:none}
-  .fix small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
-  .fix b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;margin-top:1px}
 
   /* ---------- Compare ---------- */
   .compare{margin-top:44px;border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
@@ -269,7 +290,7 @@
   .step{text-align:center;padding:0 24px;position:relative}
   .dot{width:38px;height:38px;border-radius:50%;background:var(--white);border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 18px;font-weight:600;font-size:14px;color:var(--espresso);position:relative}
   .step h3{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em}
-  .step .when{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cranberry);margin:4px 0 10px;font-weight:600}
+  .step .when{font:500 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cranberry);margin:4px 0 10px}
   .step p{color:var(--muted);font-size:13.5px;max-width:280px;margin:0 auto}
 
   /* ---------- Reviews ---------- */
@@ -345,11 +366,20 @@
     .topbar .wrap-wide{height:54px}
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
-    .promo{padding:40px 4% 22px}
-    .xmas-pill{font-size:9.5px;padding:7px 12px}
-    .split b,.split span{padding:6px 12px}
-    .promo-gifts{font-size:11px;gap:8px}
     .kit-badge p{font-size:12px}
+    .promo .garland{width:30%}
+    .p-meta{font-size:8.5px;gap:8px}
+    .p-meta span:first-child{display:none}
+    .arc-pt text{font-size:20px}
+    .specs{width:94%}
+    .specs i{font-size:8.5px}
+    .specs span{font-size:10.5px}
+    .offer-band{flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:12px}
+    .ob-tag{width:100%;text-align:center}
+    .stats b{font-size:22px}
+    .stats div{padding-left:10px}
+    .stats span{font-size:8px}
+    .fixes{grid-template-columns:1fr}
     .plan{padding:16px 14px}
     .plan-name{font-size:14px;gap:7px}
     .price{font-size:20px}
@@ -368,12 +398,6 @@
     .arr{display:none}
     .after{grid-area:after}
     .ba-row .via{grid-area:via;font-size:9px;padding:4px 8px}
-    .callouts{width:100%;gap:4px}
-    .callouts span{font-size:10px;padding:4px 8px 4px 4px;gap:4px}
-    .callouts i{font-size:8px;padding:2px 5px}
-    .fixes{grid-template-columns:1fr 1fr}
-    .fix{padding:10px;gap:8px}
-    .fix b{font-size:12.5px}
     .badges li{font-size:10px}
     .b-ic{width:38px;height:38px}
     .tcard{padding:12px;gap:10px}
@@ -468,24 +492,31 @@
           <div class="view promo active" data-view="bundle">
             <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
             <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
-            <span class="xmas-pill">Holiday Offer</span>
-            <h2>3 Steps. 1 Calm Day.<span>+ 2 Free Holiday Gifts</span></h2>
-            <div class="trio">
-              <img src="images/daily-greens.webp" alt="Glow daily greens">
-              <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
-              <img src="images/night-magnesium.webp" alt="Glow night magnesium">
+            <div class="p-meta"><span>Glow / 24-Hour Ritual</span><span class="xmas-pill">Holiday Offer</span></div>
+            <h2>3 Steps. 1 Calm Day.</h2>
+            <p class="p-sub">AM · 3 PM · PM &nbsp;—&nbsp; 0 caffeine &nbsp;—&nbsp; 0 melatonin</p>
+            <div class="trio-wrap">
+              <svg class="arc" viewBox="0 0 600 200" aria-hidden="true">
+                <path class="arc-line" d="M30,190 A270,170 0 0 1 570,190"/>
+                <g class="arc-pt"><circle cx="114" cy="67" r="5"/><text x="114" y="48">7 AM</text></g>
+                <g class="arc-pt"><circle cx="300" cy="20" r="5"/><text x="300" y="8">3 PM</text></g>
+                <g class="arc-pt"><circle cx="486" cy="67" r="5"/><text x="486" y="48">9 PM</text></g>
+              </svg>
+              <div class="trio">
+                <img src="images/daily-greens.webp" alt="Glow daily greens">
+                <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
+                <img src="images/night-magnesium.webp" alt="Glow night magnesium">
+              </div>
             </div>
-            <div class="callouts">
-              <span><i>AM</i>Calm, less bloat</span>
-              <span><i>3 PM</i>Clear head</span>
-              <span><i>PM</i>Deep sleep</span>
+            <div class="specs">
+              <div><i>01 · 7 AM</i><b>Daily Greens</b><span>Calm + less bloat</span></div>
+              <div><i>02 · 3 PM</i><b>Midday Clarity</b><span>Clear head</span></div>
+              <div><i>03 · 9 PM</i><b>Night Magnesium</b><span>Deep sleep</span></div>
             </div>
-            <div class="split"><b>$59 A MONTH</b><span>$1.97 A DAY</span></div>
-            <div class="kit-head">Get $90 of Gifts, Free.</div>
-            <div class="promo-gifts">
-              <div>Midday Clarity Gummies (full size)<s>$48 value</s></div>
-              <div>Night Magnesium (full size)<s>$42 value</s></div>
-              <div>Free Shipping<em>Before Dec 25</em></div>
+            <div class="offer-band">
+              <span class="ob-tag">Holiday Welcome Kit</span>
+              <span class="ob-main">$90 of gifts, free</span>
+              <span class="ob-price"><b>$59</b>/mo · $1.97 a day</span>
             </div>
           </div>
           <div class="view solo" data-view="greens">
@@ -529,16 +560,17 @@
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
         <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin. Just 3 easy steps: greens in the morning, gummies at 3 PM, and magnesium at night.*</p>
 
-        <div class="fixes">
-          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Stressed mornings?</small><b>Wake up calm</b></span></div>
-          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Bloated belly?</small><b>Feel lighter</b></span></div>
-          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>3 PM brain fog?</small><b>Think clearly</b></span></div>
-          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Up at 3 AM?</small><b>Sleep all night</b></span></div>
+        <div class="stats">
+          <div><b>3</b><span>Easy steps</span></div>
+          <div><b>0<small>mg</small></b><span>Caffeine</span></div>
+          <div><b>0<small>mg</small></b><span>Melatonin</span></div>
+          <div><b>0<small>g</small></b><span>Sugar (greens)</span></div>
         </div>
-        <ul class="claims">
-          <li><svg class="ck"><use href="#i-check"/></svg>No caffeine</li>
-          <li><svg class="ck"><use href="#i-check"/></svg>No melatonin</li>
-          <li><svg class="ck"><use href="#i-check"/></svg>No sugar in the greens</li>
+        <ul class="fixes">
+          <li><span class="q">Stressed mornings?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Wake up calm</span></li>
+          <li><span class="q">Bloated belly?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Feel lighter</span></li>
+          <li><span class="q">3 PM brain fog?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Think clearly</span></li>
+          <li><span class="q">Up at 3 AM?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Sleep all night</span></li>
         </ul>
 
         <div class="opt-label">Flavor:</div>
