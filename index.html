@@ -84,7 +84,6 @@
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
   .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F4EAE8}
-  .promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(181,88,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(181,88,60,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);pointer-events:none}
   .promo > *{position:relative}
   .promo .garland{position:absolute;width:24%;opacity:.95}
   .promo .garland.tl{left:-5%;top:-5%}
@@ -103,18 +102,14 @@
   .trio img:nth-child(2){width:41%;position:relative;z-index:1}
   .photo{position:relative;align-self:stretch;line-height:0}
   .photo > img{width:100%;height:auto;display:block}
-  .photo-ben{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 6px;padding:0 4%}
-  .photo-ben li{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid rgba(181,88,60,.18);border-radius:999px;padding:6px 12px 6px 9px;font-size:12.5px;font-weight:600;color:var(--espresso)}
-  .photo-ben .ck{width:12px;height:12px;margin:0;color:#B5583C}
-  .specs em{font-style:normal;font-size:11px;font-weight:500;margin-top:6px;align-self:center;background:var(--white);border:1px solid rgba(181,88,60,.2);border-radius:999px;padding:3px 9px}
-  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:90%;margin:4px 0 20px;border-top:1px solid rgba(181,88,60,.22)}
-  .specs div{padding:12px 6px 0;display:flex;flex-direction:column;gap:2px}
-  .specs div + div{border-left:1px solid rgba(181,88,60,.16)}
-  .specs i{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#B5583C;margin-bottom:4px}
-  .specs b{font-family:var(--display);font-weight:500;font-size:clamp(13px,1.2vw,16px);letter-spacing:-.015em}
-  .specs span{font-size:11.5px;color:var(--muted)}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:0;padding:22px 6% 26px;border-top:1px solid rgba(26,22,23,.08)}
+  .specs div{padding:0 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .specs div + div{border-left:1px solid rgba(26,22,23,.08)}
+  .specs i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--gray, #86868B);margin-bottom:2px}
+  .specs b{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.3vw,17px);letter-spacing:-.02em}
+  .specs span{font-size:12.5px;color:#6B6462}
   .offer-band{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--espresso);color:var(--oat);padding:14px 20px}
-  .ob-tag{font:500 9.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--apricot);text-align:left}
+  .ob-tag{font-size:12.5px;font-weight:600;color:var(--apricot);text-align:left}
   .ob-main{font-family:var(--display);font-size:clamp(15px,1.5vw,20px);font-weight:500;letter-spacing:-.02em}
   .ob-price{background:var(--apricot);color:var(--espresso);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500;white-space:nowrap}
   .ob-price b{font-weight:700;font-size:13px}
@@ -416,10 +411,9 @@
   }
   @media (max-width: 640px){
     .wrap,.wrap-wide{padding:0 16px}
-    .photo-ben{gap:5px}
-    .photo-ben li{font-size:10.5px;padding:4px 8px 4px 6px;gap:4px}
-    .specs em{font-size:10px;padding:2px 7px}
-    .specs span{font-size:10.5px}
+    .specs{padding:16px 3% 18px}
+    .specs i,.specs span{font-size:11px}
+    .specs b{font-size:13px}
     .announce{font-size:11px;padding:7px 12px}
     .announce b{display:block;margin:0 0 1px;font-size:10.5px}
     .announce span{font-size:11px}
@@ -441,8 +435,6 @@
     .p-meta span:first-child{display:none}
     .arc-pt text{font-size:20px}
     .specs{width:94%}
-    .specs i{font-size:8.5px}
-    .specs span{font-size:10.5px}
     .offer-band{flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:12px}
     .ob-tag{width:100%;text-align:center}
     .plan{padding:16px 14px}
@@ -578,16 +570,10 @@
             <div class="photo">
               <img src="images/hero-kit.webp" alt="Glow daily greens with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
             </div>
-            <ul class="photo-ben" aria-label="Benefits">
-              <li><svg class="ck"><use href="#i-check"/></svg>Calmer mornings*</li>
-              <li><svg class="ck"><use href="#i-check"/></svg>Less bloat*</li>
-              <li><svg class="ck"><use href="#i-check"/></svg>Clear 3 PM focus*</li>
-              <li><svg class="ck"><use href="#i-check"/></svg>Deeper sleep*</li>
-            </ul>
             <div class="specs">
-              <div><i>01 · 7 AM</i><b>Daily Greens</b><span>Calm mornings, less bloat*</span><em>1 scoop in water</em></div>
-              <div><i>02 · 3 PM</i><b>Midday Clarity</b><span>Clear head, no caffeine*</span><em>2 gummies</em></div>
-              <div><i>03 · 9 PM</i><b>Night Magnesium</b><span>Deep sleep, no melatonin*</span><em>3 capsules</em></div>
+              <div><i>Morning</i><b>Daily Greens</b><span>1 scoop · calm, less bloat*</span></div>
+              <div><i>3 PM</i><b>Midday Clarity</b><span>2 gummies · clear head*</span></div>
+              <div><i>Night</i><b>Night Magnesium</b><span>3 capsules · deep sleep*</span></div>
             </div>
             <div class="offer-band">
               <span class="ob-tag">Holiday Welcome Kit</span>
