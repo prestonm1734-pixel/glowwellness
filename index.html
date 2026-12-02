@@ -112,19 +112,18 @@
   .ob-price{background:linear-gradient(135deg,#EBD08F,#C9A050 60%,#B08637);color:var(--espresso);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500;white-space:nowrap}
   .ob-price b{font-weight:700;font-size:13px}
 
-  /* Buy box: stat strip + symptom list */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);margin:18px 0 6px}
-  .stats div{padding:12px 0 11px 14px}
-  .stats div:first-child{padding-left:0}
-  .stats div + div{border-left:1px solid var(--line)}
-  .stats b{display:block;font-family:var(--display);font-weight:500;font-size:26px;line-height:1;letter-spacing:-.03em}
-  .stats b small{font-size:12px;font-weight:500;margin-left:2px;color:var(--muted);letter-spacing:0}
-  .stats span{display:block;margin-top:6px;font:500 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .fixes{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin:0 0 24px}
-  .fixes li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .fixes .q{font-size:12.5px;color:var(--muted)}
-  .fixes .a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
-  .fixes .a .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
+  /* Buy box: stat pills + problem-to-fix pills */
+  .stat-pills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .stat-pills li{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line-strong);border-radius:999px;padding:4px 14px 4px 4px;font-size:12.5px;font-weight:500}
+  .stat-pills b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--espresso);color:var(--white);font-family:var(--display);font-size:13px;font-weight:600}
+  .stat-pills span{color:var(--muted);font-weight:400}
+  .fix-pills{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 26px}
+  .fix-pills li{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-size:12.5px;transition:border-color .2s,transform .2s}
+  .fix-pills li:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .fix-pills s{flex:1;color:var(--muted);text-decoration-color:rgba(122,18,32,.55);text-decoration-thickness:1.5px;white-space:nowrap}
+  .fix-pills .to{color:#B9AEAA;font-size:12px}
+  .fix-pills b{display:inline-flex;align-items:center;gap:5px;background:#F8E6E4;color:var(--cranberry-dark);border-radius:999px;padding:6px 12px 6px 9px;font-weight:600;white-space:nowrap}
+  .fix-pills .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
 
   /* Buy box */
   .proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -367,6 +366,9 @@
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
     .kit-badge p{font-size:12px}
+    .fix-pills{grid-template-columns:1fr}
+    .stat-pills{gap:6px}
+    .stat-pills li{font-size:12px;padding-right:11px}
     .promo .garland{width:30%}
     .p-meta{font-size:8.5px;gap:8px}
     .p-meta span:first-child{display:none}
@@ -376,10 +378,6 @@
     .specs span{font-size:10.5px}
     .offer-band{flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:12px}
     .ob-tag{width:100%;text-align:center}
-    .stats b{font-size:22px}
-    .stats div{padding-left:10px}
-    .stats span{font-size:8px}
-    .fixes{grid-template-columns:1fr}
     .plan{padding:16px 14px}
     .plan-name{font-size:14px;gap:7px}
     .price{font-size:20px}
@@ -560,17 +558,18 @@
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
         <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin. Just 3 easy steps: greens in the morning, gummies at 3 PM, and magnesium at night.*</p>
 
-        <div class="stats">
-          <div><b>3</b><span>Easy steps</span></div>
-          <div><b>0<small>mg</small></b><span>Caffeine</span></div>
-          <div><b>0<small>mg</small></b><span>Melatonin</span></div>
-          <div><b>0<small>g</small></b><span>Sugar (greens)</span></div>
-        </div>
-        <ul class="fixes">
-          <li><span class="q">Stressed mornings?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Wake up calm</span></li>
-          <li><span class="q">Bloated belly?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Feel lighter</span></li>
-          <li><span class="q">3 PM brain fog?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Think clearly</span></li>
-          <li><span class="q">Up at 3 AM?</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Sleep all night</span></li>
+        <ul class="stat-pills" aria-label="What's in it">
+          <li><b>3</b>easy steps</li>
+          <li><b>0</b>caffeine</li>
+          <li><b>0</b>melatonin</li>
+          <li><b>0</b>sugar <span>(greens)</span></li>
+        </ul>
+        <p class="opt-label">What Glow helps fix</p>
+        <ul class="fix-pills">
+          <li><s>Stressed mornings</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Wake up calm</b></li>
+          <li><s>Bloated belly</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel lighter</b></li>
+          <li><s>3 PM brain fog</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Think clearly</b></li>
+          <li><s>Up at 3 AM</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Sleep all night</b></li>
         </ul>
 
         <div class="opt-label">Flavor:</div>
