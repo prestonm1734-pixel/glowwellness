@@ -89,32 +89,23 @@
   .promo-offer{margin-top:22px;font-size:14px;color:var(--gray)}
   .promo-offer b{color:var(--espresso);font-weight:600}
   .xmas-pill svg{width:14px;height:14px}
-  .promo > :not(.lights){position:relative}
-  .lights{position:absolute;inset:0;pointer-events:none}
-  .lights i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(233,196,120,.55),rgba(233,196,120,0) 70%);animation:twinkle 5s ease-in-out infinite}
-  .lights i:nth-child(1){width:120px;height:120px;left:-30px;top:-20px}
-  .lights i:nth-child(2){width:70px;height:70px;left:12%;top:16%;animation-delay:1.2s}
-  .lights i:nth-child(3){width:150px;height:150px;right:-40px;top:-30px;animation-delay:.6s}
-  .lights i:nth-child(4){width:60px;height:60px;right:14%;top:20%;animation-delay:2s}
-  .lights i:nth-child(5){width:16px;height:16px;left:22%;top:9%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:.3s}
-  .lights i:nth-child(6){width:12px;height:12px;right:26%;top:7%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:1.7s}
-  .lights i:nth-child(7){width:14px;height:14px;left:8%;top:38%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:2.6s}
-  .lights i:nth-child(8){width:10px;height:10px;right:7%;top:42%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:3.1s}
-  .lights i:nth-child(9){width:90px;height:90px;left:40%;bottom:-40px;background:radial-gradient(circle,rgba(244,184,154,.45),rgba(244,184,154,0) 70%);animation-delay:1s}
-  @keyframes twinkle{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-  @media (prefers-reduced-motion:reduce){.lights i{animation:none}}
-  .trio figure{position:relative;width:38%;margin:0 -4%}
-  .trio figure:nth-child(2){width:41%}
-  .trio figure img{width:100%;mix-blend-mode:multiply}
+  .promo > *{position:relative}
+  .promo > .garland{position:absolute;width:31%;aspect-ratio:380/320;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(35,31,32,.16))}
+  .promo > .garland.tl{left:-6%;top:-2.5%}
+  .promo > .garland.tr{right:-6%;top:-2.5%;transform:scaleX(-1)}
+  .trio figure{position:relative;width:34%;margin:0 -1.5%}
+  .trio figure:nth-child(2){width:29%}
+  .trio figure:nth-child(3){width:26%}
+  .trio figure img{width:100%;filter:drop-shadow(0 14px 14px rgba(26,22,23,.18))}
   .trio figure img,.trio figure .gtag{transition:opacity .3s,filter .3s,transform .3s}
-  .gtag{position:absolute;top:10%;left:50%;transform:translateX(-50%);z-index:2;background:var(--espresso);color:var(--white);font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(26,22,23,.5)}
+  .gtag{position:absolute;top:-6%;left:50%;transform:translateX(-50%);z-index:2;background:var(--espresso);color:var(--white);font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(26,22,23,.5)}
   .trio-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:94%;margin-top:14px}
   .trio-cap span{display:flex;flex-direction:column;align-items:center;gap:3px;transition:opacity .3s}
   .trio-cap b{font-size:12.5px;font-weight:600;color:var(--accent)}
   .trio-cap strong{font-size:15px;font-weight:600;letter-spacing:-.02em}
   .trio-cap i{font-style:normal;font-size:12.5px;color:var(--gray);line-height:1.3}
   .trio-cap em{font-style:normal;font-size:11.5px;font-weight:500;margin-top:5px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-  .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
+  .trio{margin-top:8px;display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
 
   /* Buy box: spec capsule + problem/result card */
   .labels{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -437,7 +428,8 @@
     .trio-cap i{font-size:11px}
     .trio-cap strong{font-size:12.5px}
     .trio-cap em{font-size:10.5px;padding:2px 7px}
-    .gtag{font-size:9.5px;padding:4px 7px;top:6%}
+    .gtag{font-size:9.5px;padding:4px 7px}
+    .promo > .garland{width:34%;top:-1.5%}
     .daylist li{grid-template-columns:1fr;row-gap:2px;padding:18px 0}
     .daylist span{grid-column:1;font-size:15px}
     .tried-line{font-size:16px}
@@ -505,6 +497,26 @@
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="12" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 12h2.6M14.2 12h2.6" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="garland" viewBox="-20 -30 380 320">
+<path d="M0,10Q150,40 330,30M0,60Q110,140 250,210M10,0Q60,110 90,260M120,40Q200,90 230,150M150,30Q230,0 290,-10M40,100Q30,180 10,250" stroke="#5B3A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M0,10l18,-11M0,10l13,17M10,12l13,17M15,13l18,-17M31,16l15,-14M52,19l12,-16M57,20l12,19M68,21l14,16M73,22l17,-16M84,23l13,18M122,27l14,-16M127,28l9,15M149,29l11,15M166,30l15,-12M172,31l10,-12M194,32l12,-10M211,32l11,-10M217,32l13,-11M229,32l9,-13M246,32l8,-11M246,32l10,9M264,32l8,13M276,32l10,12M282,32l8,-13M288,32l8,-10M294,32l8,12M300,31l11,10M306,31l8,-11M324,30l10,-10M330,30l7,-8M5,63l3,18M24,77l1,21M29,80l-2,17M43,90l20,-3M48,94l18,-3M53,97l15,-7M53,97l3,16M73,110l3,16M78,113l20,-3M99,126l16,-5M99,126l-0,16M104,129l2,14M131,145l2,14M136,149l3,13M158,161l0,16M164,164l5,15M169,167l12,-4M175,171l3,14M180,174l13,-3M180,174l2,14M186,177l14,-5M221,195l3,13M238,204l4,10M12,5l-7,16M15,10l-12,17M17,16l19,8M19,21l-11,13M28,42l18,6M30,48l-11,16M44,87l13,7M46,93l14,5M54,117l13,6M60,135l-9,13M61,141l-7,14M63,148l10,6M65,154l-10,12M83,226l11,3M84,232l10,8M90,260l-6,10M120,40l-1,13M135,50l15,-4M149,59l3,12M155,64l13,-5M155,64l2,13M162,69l1,15M174,80l10,-3M195,100l-2,12M200,106l-1,11M217,128l-4,9M230,150l-4,7M150,30l2,-14M159,27l2,-14M178,20l10,8M212,9l6,-10M237,2l8,5M245,-0l7,5M261,-4l5,-8M276,-7l5,-6M283,-9l3,-8M39,108l10,8M33,150l7,8M25,189l-9,5M23,197l7,9M22,205l6,6M20,212l7,7M20,212l-10,3M10,250l-6,3" stroke="#1F4A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<path d="M5,11l19,-11M20,14l16,-11M20,14l10,16M26,15l16,-15M26,15l14,18M31,16l10,18M41,17l16,-12M41,17l9,18M52,19l10,17M89,24l13,15M100,25l14,-12M105,26l8,19M111,26l13,-10M111,26l12,12M138,29l15,-12M144,29l15,-11M144,29l10,16M177,31l12,16M183,31l9,13M189,32l10,-15M206,32l13,-13M217,32l8,15M229,32l8,13M235,32l9,15M252,32l7,13M258,32l12,11M276,32l8,-14M282,32l9,13M300,31l11,-10M306,31l9,10M312,31l9,10M318,31l7,12M0,60l21,-9M9,67l19,-5M29,80l16,-7M33,84l17,-3M33,84l3,17M43,90l-1,20M63,103l19,-3M63,103l-1,19M68,107l1,17M73,110l16,-5M78,113l0,20M94,123l4,18M131,145l13,-6M136,149l12,-6M142,152l14,-4M142,152l5,14M153,158l12,-6M158,161l14,-8M164,164l15,-6M175,171l13,-6M186,177l1,15M197,183l1,11M215,192l14,-4M238,204l9,-6M250,210l11,-6M24,31l-8,13M30,48l19,3M32,53l18,7M34,59l17,3M36,65l-8,14M38,70l-6,14M42,82l-9,16M48,99l14,4M50,105l-7,15M58,129l-9,9M60,135l14,7M67,160l10,6M67,160l-6,10M70,173l14,5M70,173l-9,12M73,186l-5,10M75,192l13,4M78,206l12,6M78,206l-8,10M80,212l11,4M81,219l-8,10M83,226l-9,8M84,232l-10,8M86,239l10,4M87,246l11,3M87,246l-7,9M135,50l0,16M142,54l12,-6M174,80l1,11M190,95l-3,10M200,106l11,0M209,117l-3,11M213,122l-1,9M217,128l9,0M224,139l-2,8M227,144l8,2M230,150l7,2M150,30l13,5M159,27l11,9M169,23l5,-10M195,14l10,4M204,11l10,7M221,6l7,6M229,4l6,-9M261,-4l7,6M276,-7l7,4M290,-10l6,5M40,100l-14,7M38,117l-10,8M37,125l-12,7M35,133l8,12M35,133l-11,9M34,141l7,10M34,141l-11,4M23,197l-9,7M18,220l-7,4M16,228l6,7M10,250l4,6" stroke="#2E6140" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<path d="M36,17l16,-15M62,21l16,-16M62,21l13,18M73,22l15,17M89,24l16,-12M100,25l8,17M116,27l10,15M133,28l11,12M138,29l11,16M149,29l10,-16M155,30l12,16M160,30l12,-10M166,30l13,14M172,31l8,13M177,31l11,-16M183,31l12,-11M200,32l9,-12M200,32l9,12M211,32l9,11M223,32l11,-11M240,32l9,13M258,32l11,-11M288,32l8,10M318,31l6,-12M324,30l10,10M330,30l8,7M0,60l-3,23M14,70l4,23M19,74l17,-4M24,77l21,-5M38,87l19,-9M48,94l1,18M58,100l-1,18M68,107l16,-3M89,120l-1,18M94,123l16,-9M104,129l13,-6M110,133l13,-7M110,133l1,14M115,136l14,-3M115,136l2,14M120,139l15,-4M120,139l4,15M126,142l14,-3M197,183l10,-6M203,186l11,-3M203,186l2,11M209,189l5,13M215,192l2,14M226,198l13,-6M244,207l9,-4M244,207l4,10M12,5l16,7M15,10l18,9M17,16l-12,17M21,26l16,5M21,26l-10,14M24,31l15,3M26,37l15,6M26,37l-6,15M32,53l-11,16M36,65l15,6M44,87l-7,13M48,99l-7,13M50,105l15,6M63,148l-7,9M68,167l12,8M68,167l-11,10M72,179l-9,10M75,192l-8,10M77,199l-7,11M80,212l-7,9M86,239l-6,9M128,45l2,15M162,69l15,-2M168,74l12,-3M168,74l-2,12M190,95l10,-2M195,100l12,0M204,111l11,-0M209,117l11,-2M220,133l10,2M220,133l-3,10M169,23l8,7M178,20l6,-11M187,17l3,-10M187,17l9,5M195,14l6,-9M229,4l9,6M237,2l5,-8M245,-0l4,-8M253,-2l3,-10M268,-6l6,5M283,-9l6,5M290,-10l5,-6M33,150l-9,5M31,158l7,8M31,158l-9,5M30,166l7,9M25,189l5,9M16,228l-8,5M14,235l4,8M14,235l-8,2M12,243l5,8" stroke="#3D7650" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<path d="M5,11l13,17M10,12l18,-12M15,13l11,23M36,17l11,19M46,18l15,-11M46,18l7,17M57,20l18,-13M68,21l15,-15M78,23l12,-17M78,23l13,17M84,23l17,-15M94,25l11,-15M94,25l13,14M105,26l12,-17M116,27l14,-10M122,27l12,18M127,28l13,-12M133,28l9,-14M155,30l10,-17M160,30l8,13M189,32l13,13M194,32l8,14M206,32l13,13M223,32l11,11M235,32l14,-11M240,32l9,-13M252,32l7,-13M264,32l10,-12M270,32l11,-12M270,32l10,13M294,32l9,-12M312,31l8,-11M5,63l17,-7M9,67l4,19M14,70l23,-5M19,74l1,17M38,87l3,21M58,100l18,-4M83,117l17,-4M83,117l5,17M89,120l17,-6M126,142l3,14M147,155l14,-7M147,155l1,16M153,158l4,12M169,167l3,12M192,180l14,-4M192,180l3,14M209,189l13,-3M221,195l13,-4M226,198l0,14M232,201l9,-4M232,201l0,10M250,210l3,13M10,0l17,7M10,0l-9,16M19,21l15,7M28,42l-11,15M34,59l-7,15M38,70l15,5M40,76l13,5M40,76l-8,12M42,82l18,3M46,93l-9,11M52,111l13,3M52,111l-7,11M54,117l-6,13M56,123l15,4M56,123l-11,11M58,129l11,5M61,141l15,5M65,154l15,6M72,179l11,7M73,186l9,6M77,199l12,6M81,219l11,6M89,253l10,5M89,253l-5,10M90,260l11,3M120,40l13,-2M128,45l14,-6M142,54l2,14M149,59l12,-3M179,85l10,-2M179,85l-3,10M185,90l13,-4M185,90l1,13M204,111l-1,11M213,122l9,0M224,139l8,2M227,144l-3,8M204,11l3,-12M212,9l9,7M221,6l5,-8M253,-2l8,7M268,-6l3,-8M40,100l9,13M39,108l-12,5M38,117l9,9M37,125l11,9M30,166l-10,6M28,174l5,9M28,174l-9,5M27,181l8,8M27,181l-11,4M22,205l-7,5M18,220l6,6M12,243l-8,4" stroke="#275838" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<line x1="150" y1="65" x2="150" y2="75" stroke="#B88A3B" stroke-width="2"/><circle cx="150" cy="95" r="20" fill="url(#goldBall)"/><rect x="146" y="71" width="8" height="6" rx="1" fill="#B88A3B"/>
+<line x1="62" y1="150" x2="62" y2="160" stroke="#B88A3B" stroke-width="2"/><circle cx="62" cy="175" r="15" fill="url(#goldBall)"/><rect x="58" y="156" width="8" height="6" rx="1" fill="#B88A3B"/>
+<line x1="255" y1="17" x2="255" y2="27" stroke="#B88A3B" stroke-width="2"/><circle cx="255" cy="40" r="13" fill="url(#goldBall)"/><rect x="251" y="23" width="8" height="6" rx="1" fill="#B88A3B"/>
+<circle cx="95" cy="52" r="7" fill="url(#berry)"/>
+<circle cx="104" cy="62" r="7" fill="url(#berry)"/>
+<circle cx="88" cy="64" r="7" fill="url(#berry)"/>
+<circle cx="205" cy="120" r="7" fill="url(#berry)"/>
+<circle cx="214" cy="128" r="7" fill="url(#berry)"/>
+<circle cx="198" cy="132" r="7" fill="url(#berry)"/>
+<circle cx="30" cy="120" r="7" fill="url(#berry)"/>
+<circle cx="40" cy="128" r="7" fill="url(#berry)"/>
+<circle cx="300" cy="22" r="7" fill="url(#berry)"/>
+<circle cx="308" cy="30" r="7" fill="url(#berry)"/>
+</symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -547,13 +559,14 @@
       <div class="gallery">
         <div class="stage">
           <div class="view promo active" data-view="bundle">
-            <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
+            <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
             <span class="xmas-pill"><svg><use href="#i-gift"/></svg>Holiday Edition</span>
             <h2>3 steps.<span>1 calm day.</span></h2>
             <div class="trio">
-              <figure><img src="images/daily-greens.webp" alt="Glow daily greens"></figure>
-              <figure><span class="gtag">Free gift</span><img src="images/midday-clarity.webp" alt="Glow midday clarity gummies"></figure>
-              <figure><span class="gtag">Free gift</span><img src="images/night-magnesium.webp" alt="Glow night magnesium"></figure>
+              <figure><img src="images/daily-greens-cut.webp" alt="Glow daily greens"></figure>
+              <figure><span class="gtag">Free gift</span><img src="images/midday-clarity-cut.webp" alt="Glow midday clarity gummies"></figure>
+              <figure><span class="gtag">Free gift</span><img src="images/night-magnesium-cut.webp" alt="Glow night magnesium"></figure>
             </div>
             <div class="trio-cap">
               <span><b>Morning</b><strong>Daily Greens</strong><i>Calm + less bloat*</i><em>1 scoop</em></span>
