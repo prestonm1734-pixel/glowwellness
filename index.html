@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --oat:#FAF7F2; --blush:#FBF1EA; --white:#FFFFFF;
-    --apricot:#F4B89A; --apricot-soft:#FBE3D6;
-    --espresso:#1A1617; --muted:#6B6260; --line:#EDE2D8;
-    --cranberry:#6D1F40; --cranberry-dark:#4E1530; --hero:#F8F1EC; --line-strong:#DCCFC6;
+    --oat:#FAF7F5; --blush:#F7EFEF; --photo:#F6EEED; --sage:#7FA36B; --white:#FFFFFF;
+    --apricot:#E9C9D6; --apricot-soft:#F5E8EE;
+    --espresso:#1A1617; --muted:#6B6260; --line:#EDE3E3;
+    --cranberry:#6D1F40; --cranberry-dark:#4E1530; --hero:#F8F2F1; --line-strong:#DDD0D2;
     --gold:#C9A050; --gold-light:#F5E6C4; --gold-text:#7A5A1C;
     --display:"Inter Tight", "Inter", system-ui, sans-serif;
     --brand:"Fraunces", Georgia, serif;
@@ -64,7 +64,7 @@
   .gallery{position:sticky;top:80px;padding-right:40px}
   .buy{border-left:1px solid var(--line);padding-left:40px}
 
-  .stage{display:grid;border-radius:18px;overflow:hidden;background:radial-gradient(110% 80% at 50% 35%,#FFFDFB 0%,#FBEFE6 55%,#F6DCCB 100%)}
+  .stage{display:grid;border-radius:18px;overflow:hidden;background:radial-gradient(110% 80% at 50% 35%,#FFFFFF 0%,#F7EEEE 55%,#F1E3E5 100%)}
   .view{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s;position:relative}
   .view.active{opacity:1;visibility:visible}
   .garland{position:absolute;width:36%;aspect-ratio:380/320;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(35,31,32,.18))}
@@ -76,7 +76,7 @@
   .solo p{max-width:360px;color:var(--muted);font-size:13.5px;margin-top:10px;position:relative}
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
   .thumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-  .thumb img{width:100%;mix-blend-mode:multiply}
+  .thumb img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
   .thumb.bundle{padding:0;align-items:center;background:#F6EEED}
   .thumb.bundle img{width:100%;height:100%;object-fit:cover;margin:0}
   .thumb.bundle img.old{width:44%;margin:0 -6%}
@@ -127,7 +127,7 @@
   .proof .st{color:var(--cranberry);letter-spacing:1.5px;font-size:13px}
   .proof a{text-decoration:none}
   .proof .sep{width:1px;height:16px;background:var(--line-strong);margin:0 6px}
-  .eyebrow-pill{display:inline-block;background:var(--apricot);color:var(--espresso);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  .eyebrow-pill{display:inline-block;background:var(--apricot);color:var(--cranberry-dark);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .ptitle{font-size:clamp(28px,2.6vw,38px);line-height:1.06;margin:12px 0 10px;color:var(--espresso);letter-spacing:-.03em}
   .pdesc{font-size:14.5px;line-height:1.6;color:#4A4243;max-width:560px}
   .clock{color:var(--muted);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
@@ -196,7 +196,7 @@
   .billing li:first-child::before{background:var(--cranberry)}
   .billing i{display:block;font:500 9.5px/1.2 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--espresso);margin-bottom:3px}
   .billing[hidden]{display:none}
-  .guarantee-row{display:flex;gap:12px;align-items:center;background:#FFF8EC;border:1px solid #F1E3C6;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#4A4243;margin-bottom:16px}
+  .guarantee-row{display:flex;gap:12px;align-items:center;background:#FBF3F6;border:1px solid #EFDDE5;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#4A4243;margin-bottom:16px}
   .guarantee-row b{color:var(--espresso);font-weight:600}
   .tc-ic{flex:none;width:22px;height:22px;color:var(--cranberry)}
   .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
@@ -225,9 +225,9 @@
   /* ---------- Problem: day strip ---------- */
   .daystrip{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:44px}
   .daystrip li{border-radius:16px;padding:20px 16px 18px;display:flex;flex-direction:column;gap:4px;min-height:170px;border:1px solid var(--line)}
-  .daystrip li:nth-child(1){background:#FFFBF7}
-  .daystrip li:nth-child(2){background:#FCF1E9}
-  .daystrip li:nth-child(3){background:#F7E3D6}
+  .daystrip li:nth-child(1){background:#FFFCFC}
+  .daystrip li:nth-child(2){background:#F9F1F3}
+  .daystrip li:nth-child(3){background:#F2E3E8}
   .daystrip li:nth-child(4){background:#3A2B2D;border-color:#3A2B2D;color:var(--oat)}
   .daystrip li:nth-child(5){background:var(--espresso);border-color:var(--espresso);color:var(--oat)}
   .daystrip time{font-size:13px;font-weight:600;color:var(--cranberry);letter-spacing:-.005em}
@@ -290,7 +290,7 @@
   .pb-seal b{font-family:var(--display);font-size:46px;font-weight:700;letter-spacing:-.05em}
   .pb-seal span{font-size:13px;font-weight:600;color:var(--apricot);margin-top:2px}
   .pb h2{font-size:clamp(30px,3vw,44px);margin:0 0 8px;color:var(--espresso)}
-  .pb h2 em{color:var(--white)}
+  .pb h2 em{color:var(--cranberry)}
   .pb p{font-size:16px;line-height:1.5;color:#3A2E2B;max-width:560px}
   .mid-cta{text-align:center;margin-top:36px}
   .mid-cta p{font-size:12px;color:var(--muted);margin-top:12px}
@@ -370,7 +370,7 @@
   .box-item em{font-style:normal;font-weight:600;font-size:15px;margin-top:8px}
   .box-item.free em{color:var(--cranberry)}
   .box-item s{color:var(--muted);font-weight:400;margin-right:4px}
-  .doc{width:96px;height:124px;margin:13px 0 10px;border-radius:6px;background:linear-gradient(160deg,#FBE3D6,#F4B89A);box-shadow:0 12px 22px -12px rgba(26,22,23,.45);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;text-align:left}
+  .doc{width:96px;height:124px;margin:13px 0 10px;border-radius:6px;background:linear-gradient(160deg,#F5E8EE,#E9C9D6);box-shadow:0 12px 22px -12px rgba(26,22,23,.45);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;text-align:left}
   .doc b{font-size:15px !important;font-weight:700}
   .doc span{font-family:var(--sans) !important;font-weight:500 !important;font-size:9.5px !important;letter-spacing:0 !important;text-transform:none !important;color:#3A2E2B !important;line-height:1.25 !important}
   .free-tag{position:absolute;top:12px;left:12px;background:var(--cranberry);color:#fff !important;font:600 9px/1 var(--mono) !important;letter-spacing:.12em;padding:5px 8px;border-radius:999px;margin:0 !important}
@@ -379,6 +379,11 @@
   .box-total s{opacity:.7;margin:0 4px}
   .box-total b{color:var(--white);font-size:17px;font-weight:600}
   .final-note{font-size:12px;color:#E7C3BF;margin-top:14px;position:relative}
+  .thumb:not(.bundle){align-items:center}
+  .thumb,.view.solo,.box-item,.gift,.sticky-thumb,.stage{background:var(--photo) !important}
+  .sb-img{background:var(--photo) !important}
+  img[src*="images/p-"]{mix-blend-mode:normal !important;filter:none !important}
+  .box-item{border:0}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -591,28 +596,28 @@
           </div>
           <div class="view solo" data-view="greens">
             <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/daily-greens.webp" alt="Glow daily greens tub">
+            <img src="images/p-greens.webp" alt="Glow daily greens tub">
             <span class="tag">Step 1 · Morning</span>
             <p>Mix 1 scoop in water. Helps you feel calm and less bloated.*</p>
           </div>
           <div class="view solo" data-view="clarity">
             <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/midday-clarity.webp" alt="Glow midday clarity gummy jar">
+            <img src="images/p-clarity.webp" alt="Glow midday clarity gummy jar">
             <span class="tag">Step 2 · 3 PM · Free gift</span>
             <p>Eat 2 gummies. Helps clear brain fog. No caffeine.*</p>
           </div>
           <div class="view solo" data-view="magnesium">
             <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/night-magnesium.webp" alt="Glow night magnesium bottle">
+            <img src="images/p-magnesium.webp" alt="Glow night magnesium bottle">
             <span class="tag">Step 3 · Night · Free gift</span>
             <p>Take 3 capsules before bed. Helps you sleep all night. No melatonin.*</p>
           </div>
         </div>
         <div class="thumbs" aria-label="Product images">
           <button class="thumb bundle active" data-target="bundle" aria-label="Daily Greens + free Wellness Kit"><img src="images/hero-kit.webp" alt=""></button>
-          <button class="thumb" data-target="greens" aria-label="Step 1: Daily greens"><img src="images/daily-greens.webp" alt=""></button>
-          <button class="thumb" data-target="clarity" aria-label="Step 2: Midday clarity"><img src="images/midday-clarity.webp" alt=""></button>
-          <button class="thumb" data-target="magnesium" aria-label="Step 3: Night magnesium"><img src="images/night-magnesium.webp" alt=""></button>
+          <button class="thumb" data-target="greens" aria-label="Step 1: Daily greens"><img src="images/p-greens.webp" alt=""></button>
+          <button class="thumb" data-target="clarity" aria-label="Step 2: Midday clarity"><img src="images/p-clarity.webp" alt=""></button>
+          <button class="thumb" data-target="magnesium" aria-label="Step 3: Night magnesium"><img src="images/p-magnesium.webp" alt=""></button>
         </div>
       </div>
 
@@ -658,8 +663,8 @@
             <div class="plan-details">
               <p class="gift-head">Free with your first order</p>
               <div class="gifts">
-                <div class="gift"><img src="images/midday-clarity.webp" alt="">Midday Clarity<s>$48</s></div>
-                <div class="gift"><img src="images/night-magnesium.webp" alt="">Night Magnesium<s>$42</s></div>
+                <div class="gift"><img src="images/p-clarity.webp" alt="">Midday Clarity<s>$48</s></div>
+                <div class="gift"><img src="images/p-magnesium.webp" alt="">Night Magnesium<s>$42</s></div>
                 <div class="gift"><span class="ship">$0</span>Shipping<em>Free</em></div>
               </div>
               <!-- TODO before launch: create this PDF and deliver it in the order confirmation email -->
@@ -780,7 +785,7 @@
     <p class="lede">One in the morning. One at 3 PM. One at night. About 30 seconds a day. No hormones, no caffeine, no melatonin.*</p>
     <div class="steps-big">
       <article class="sb">
-        <div class="sb-img" style="background:#FBEDE4"><span class="sb-n">1</span><img src="images/daily-greens-cut.webp" alt="Glow daily greens"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">1</span><img src="images/p-greens.webp" alt="Glow daily greens"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 1 · Morning</span>
           <h3>Daily Greens</h3>
@@ -789,7 +794,7 @@
         </div>
       </article>
       <article class="sb">
-        <div class="sb-img" style="background:#FDF1EA"><span class="sb-n">2</span><img src="images/midday-clarity-cut.webp" alt="Glow midday clarity"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">2</span><img src="images/p-clarity.webp" alt="Glow midday clarity"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 2 · 3 PM</span>
           <h3>Midday Clarity</h3>
@@ -798,7 +803,7 @@
         </div>
       </article>
       <article class="sb">
-        <div class="sb-img" style="background:#F3ECE8"><span class="sb-n">3</span><img src="images/night-magnesium-cut.webp" alt="Glow night magnesium"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">3</span><img src="images/p-magnesium.webp" alt="Glow night magnesium"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 3 · Night</span>
           <h3>Night Magnesium</h3>
@@ -976,19 +981,19 @@
     <p class="lede">Better nights, clearer days, and a calmer you, in one box. Plus 3 free gifts this December.*</p>
     <div class="box" aria-label="What's in your Menopause Kit">
       <div class="box-item">
-        <img src="images/daily-greens.webp" alt="Glow daily greens">
+        <img src="images/p-greens.webp" alt="Glow daily greens">
         <b>Daily Greens</b><span>Step 1 · Morning</span><em>$79</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
       <div class="box-item free">
         <span class="free-tag">Free</span>
-        <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
+        <img src="images/p-clarity.webp" alt="Glow midday clarity gummies">
         <b>Midday Clarity</b><span>Step 2 · 3 PM</span><em><s>$48</s> $0</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
       <div class="box-item free">
         <span class="free-tag">Free</span>
-        <img src="images/night-magnesium.webp" alt="Glow night magnesium">
+        <img src="images/p-magnesium.webp" alt="Glow night magnesium">
         <b>Night Magnesium</b><span>Step 3 · Night</span><em><s>$42</s> $0</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
@@ -1014,7 +1019,7 @@
 <!-- Sticky bottom bar -->
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-inner">
-    <div class="sticky-thumb" aria-hidden="true"><img src="images/daily-greens.webp" alt=""><img src="images/midday-clarity.webp" alt=""><img src="images/night-magnesium.webp" alt=""></div>
+    <div class="sticky-thumb" aria-hidden="true"><img src="images/p-greens.webp" alt=""><img src="images/p-clarity.webp" alt=""><img src="images/p-magnesium.webp" alt=""></div>
     <div class="sticky-name">Glow Menopause Kit<small>+ 2 free gifts ($90 value)</small></div>
     <div class="sticky-pick">
       <b id="pickTitle">Monthly · Save 25%</b><small id="pickSub">$1.97 a day · free gifts</small>
