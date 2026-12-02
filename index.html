@@ -112,21 +112,26 @@
   .photo > img{width:100%;height:auto;display:block}
 
   /* Buy box: spec capsule + problem/result card */
-  .labels{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 24px;padding:16px 0;border-radius:16px;background:radial-gradient(120% 160% at 50% -20%,#A5232F 0%,var(--cranberry) 55%,var(--cranberry-dark) 100%);color:var(--oat);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 34px -22px rgba(86,10,20,.7)}
-  .labels li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:2px 8px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.25}
-  .labels li + li{border-left:1px solid rgba(255,255,255,.14)}
-  .labels svg{width:22px;height:22px;color:var(--apricot)}
-  .labels em{font-style:normal;text-transform:none;letter-spacing:.02em}
-  .labels small{display:block;margin-top:2px;font-size:9.5px;font-weight:400;letter-spacing:.04em;text-transform:none;color:#E9C6C1}
-  .fix-card{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .fix-card button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s,box-shadow .2s}
-  .fix-card button:nth-child(-n+2){border-top:0}
-  .fix-card button:nth-child(odd){border-right:1px solid var(--line)}
-  .fix-card button:hover{background:#FCF8F5}
-  .fix-card button.on{background:#FBF1EE;box-shadow:inset 3px 0 0 var(--cranberry)}
-  .fix-card .q{font-size:12.5px;color:var(--muted)}
-  .fix-card .a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
-  .fix-card .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
+  #countdown{white-space:nowrap}
+  .bubbles{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:20px 0 0}
+  .bubbles > *{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid #E8DCD8;border-radius:999px;padding:9px 18px 9px 14px;font:600 14px/1.25 var(--sans);letter-spacing:-.01em;color:var(--espresso);text-align:left}
+  .bubbles button{cursor:pointer;transition:border-color .2s,background .2s}
+  .bubbles button:hover{border-color:#C9B8B2}
+  .bubbles button.on{background:var(--espresso);border-color:var(--espresso);color:var(--white)}
+  .bubbles .ck{width:15px;height:15px;margin:0;color:#B5583C;flex:none}
+  .bubbles button.on .ck{color:var(--apricot)}
+  .fit{margin:22px 0 26px;padding-top:18px;border-top:1px solid var(--line)}
+  .fit-q{font-size:14px;font-weight:600;margin-bottom:10px}
+  .fit-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .fit-tabs button{border:1px solid #E8DCD8;background:transparent;border-radius:999px;padding:7px 14px;font:500 13px/1 var(--sans);color:var(--espresso);cursor:pointer;transition:background .2s,border-color .2s}
+  .fit-tabs button[aria-selected="true"]{background:var(--white);border-color:var(--espresso);box-shadow:0 0 0 .5px var(--espresso)}
+  .fit-panel{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .fit-panel h3{font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  .fit-panel p{font-size:14px;line-height:1.55;color:#4A4243}
+  .fit-panel ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+  .fit-panel li{display:flex;gap:10px;font-size:13.5px;line-height:1.45}
+  .fit-panel li b{flex:none;min-width:78px;font-weight:600;color:#B5583C}
+  .fit-panel small{display:block;margin-top:10px;font-size:11.5px;color:var(--muted)}
 
   /* Buy box */
   .proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -408,6 +413,9 @@
   }
   @media (max-width: 640px){
     .wrap,.wrap-wide{padding:0 16px}
+    .bubbles > *{font-size:13px;padding:8px 14px 8px 12px}
+    .fit-tabs button{font-size:12px;padding:7px 11px}
+    .fit-panel li b{min-width:64px}
     .anno{height:70px}
     .an{top:10px;width:31%}
     .an:nth-child(2){left:59% !important}
@@ -422,15 +430,6 @@
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
     .kit-points{font-size:12px}
-    .fix-card{grid-template-columns:1fr}
-    .labels{grid-template-columns:repeat(2,1fr);padding:4px 0}
-    .labels li{flex-direction:row;justify-content:flex-start;gap:10px;padding:13px 14px;text-align:left}
-    .labels li + li{border-left:0}
-    .labels li:nth-child(even){border-left:1px solid rgba(255,255,255,.14)}
-    .labels li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
-    .labels svg{flex:none;width:20px;height:20px}
-    .fix-card button:nth-child(2){border-top:1px solid var(--line)}
-    .fix-card button:nth-child(odd){border-right:0}
     .promo .garland{width:30%}
     .p-meta{font-size:8.5px;gap:8px}
     .p-meta span:first-child{display:none}
@@ -616,22 +615,28 @@
 
         <span class="eyebrow-pill">Limited Holiday Welcome Kit</span>
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
-        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.*</p>
+        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.* Made for women whose hormones are changing the rules: three small steps, about 30 seconds a day.</p>
 
-        <ul class="labels" aria-label="Clean formula">
-          <li><svg><use href="#i-nocoffee"/></svg><span>Caffeine-free</span></li>
-          <li><svg><use href="#i-nomoon"/></svg><span>Melatonin-free</span></li>
-          <li><svg><use href="#i-cube"/></svg><span><em>0g</em> sugar<small>in greens</small></span></li>
-          <li><svg><use href="#i-steps"/></svg><span>3 simple steps</span></li>
-        </ul>
-        <p class="opt-label">What Glow helps with*</p>
-        <div class="fix-card">
-          <button type="button" data-step="1"><span class="q">Stressed mornings</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Feel calmer</span></button>
-          <button type="button" data-step="1"><span class="q">Bloated belly</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Feel lighter</span></button>
-          <button type="button" data-step="2"><span class="q">3 PM brain fog</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Think clearer</span></button>
-          <button type="button" data-step="3"><span class="q">Up at 3 AM</span><span class="a"><svg class="ck"><use href="#i-check"/></svg>Sleep deeper</span></button>
+        <div class="bubbles" aria-label="What Glow helps with. Tap a benefit to see which step helps.">
+          <button type="button" data-step="1"><svg class="ck"><use href="#i-check"/></svg>Wake up calm, not wired*</button>
+          <button type="button" data-step="1"><svg class="ck"><use href="#i-check"/></svg>Less bloat, feel lighter*</button>
+          <button type="button" data-step="2"><svg class="ck"><use href="#i-check"/></svg>Clear head at 3 PM, no caffeine*</button>
+          <button type="button" data-step="3"><svg class="ck"><use href="#i-check"/></svg>Sleep through 3 AM, no melatonin*</button>
+          <span><svg class="ck"><use href="#i-check"/></svg>3 steps, about 30 seconds a day</span>
+          <span><svg class="ck"><use href="#i-check"/></svg>90-day money-back guarantee</span>
         </div>
-        <p class="fix-answer" id="fixAnswer" aria-live="polite"><span class="hint">Tap a problem to see which step helps.</span></p>
+        <p class="fix-answer" id="fixAnswer" aria-live="polite"><span class="hint">Tap a benefit to see which step helps.</span></p>
+
+        <div class="fit">
+          <p class="fit-q">Where are you right now?</p>
+          <div class="fit-tabs" role="tablist" aria-label="Where are you right now?">
+            <button type="button" role="tab" aria-selected="true" data-fit="peri">Perimenopause</button>
+            <button type="button" role="tab" aria-selected="false" data-fit="meno">Menopause</button>
+            <button type="button" role="tab" aria-selected="false" data-fit="glp">On a GLP-1</button>
+            <button type="button" role="tab" aria-selected="false" data-fit="stress">Just stressed</button>
+          </div>
+          <div class="fit-panel" id="fitPanel" role="tabpanel" aria-live="polite"></div>
+        </div>
 
 
         <form id="plans" onsubmit="return false">
@@ -1022,15 +1027,40 @@
   };
   const promo = document.querySelector('.promo');
   const answer = document.getElementById('fixAnswer');
-  document.querySelectorAll('.fix-card button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.bubbles button').forEach(b => b.addEventListener('click', () => {
     const wasOn = b.classList.contains('on');
-    document.querySelectorAll('.fix-card button').forEach(x => x.classList.remove('on'));
-    if (wasOn) { delete promo.dataset.focus; answer.innerHTML = '<span class="hint">Tap a problem to see which step helps.</span>'; return; }
+    document.querySelectorAll('.bubbles button').forEach(x => x.classList.remove('on'));
+    if (wasOn) { delete promo.dataset.focus; answer.innerHTML = '<span class="hint">Tap a benefit to see which step helps.</span>'; return; }
     b.classList.add('on');
     document.querySelector('.thumb[data-target="bundle"]').click();
     promo.dataset.focus = b.dataset.step;
     answer.innerHTML = STEPS[b.dataset.step];
   }));
+
+  // "Where are you right now?" - tailored explanation
+  const FIT = {
+    peri: { h: 'Perimenopause: when stress hits harder than it used to.',
+      p: 'Shifting hormones can make stress, sleep, and digestion feel less predictable. Glow gives each tricky moment its own small step.*',
+      l: [['Morning','Daily Greens to start calm and feel less puffy.*'],['3 PM','Midday Clarity for the afternoon fog, no caffeine.*'],['Night','Night Magnesium to help you wind down, no melatonin.*']] },
+    meno: { h: 'Menopause: for the 3 AM wake-ups and the foggy afternoons.',
+      p: 'Many women find sleep and focus change after menopause. Glow is built around those exact moments of the day.*',
+      l: [['Night','Night Magnesium for deeper, steadier sleep.*'],['3 PM','Midday Clarity when focus fades.*'],['Morning','Daily Greens for calm energy and less bloat.*']] },
+    glp: { h: 'On a GLP-1: an easy daily habit when you are eating less.',
+      p: 'Smaller meals can mean fewer greens. One scoop in water is a simple way to keep greens in your day, with no caffeine or added sugar in the greens.',
+      l: [['Morning','1 scoop of Daily Greens in water.'],['3 PM','2 Midday Clarity gummies.'],['Night','3 Night Magnesium capsules.']],
+      s: 'Taking a GLP-1 or any prescription? Check with your prescriber before starting a new supplement.' },
+    stress: { h: 'Just stressed: no big change, just a lot on your plate.',
+      p: 'Busy months keep your stress switched on. Glow helps you feel steady from morning to night, without more coffee or sleep aids.*',
+      l: [['Morning','Calm, steady start.*'],['3 PM','Clear head, no crash.*'],['Night','Deeper sleep.*']] }
+  };
+  const fitPanel = document.getElementById('fitPanel');
+  function showFit(k){
+    const f = FIT[k];
+    fitPanel.innerHTML = '<h3>' + f.h + '</h3><p>' + f.p + '</p><ul>' + f.l.map(([t, d]) => '<li><b>' + t + '</b><span>' + d + '</span></li>').join('') + '</ul>' + (f.s ? '<small>' + f.s + '</small>' : '');
+    document.querySelectorAll('.fit-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.fit === k));
+  }
+  document.querySelectorAll('.fit-tabs button').forEach(b => b.addEventListener('click', () => showFit(b.dataset.fit)));
+  showFit('peri');
 
   const sticky = document.getElementById('stickyCta');
   new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(btn);
