@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glow Holiday Welcome Kit</title>
+<title>Glow Calm &amp; Deep Sleep Kit</title>
 <meta name="description" content="Feel calm, think clearly, and sleep deep with 3 easy steps. Get 2 free full-size gifts ($90 value) + free shipping before Dec 25.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +113,7 @@
 
   /* Buy box: spec capsule + problem/result card */
   #countdown{white-space:nowrap}
+  .for-who{font-size:15px;font-weight:600;color:#B5583C;margin:-4px 0 12px;letter-spacing:-.01em}
   .bubbles{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:20px 0 0}
   .bubbles > *{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid #E8DCD8;border-radius:999px;padding:9px 18px 9px 14px;font:600 14px/1.25 var(--sans);letter-spacing:-.01em;color:var(--espresso);text-align:left}
   .bubbles button{cursor:pointer;transition:border-color .2s,background .2s}
@@ -120,18 +121,6 @@
   .bubbles button.on{background:var(--espresso);border-color:var(--espresso);color:var(--white)}
   .bubbles .ck{width:15px;height:15px;margin:0;color:#B5583C;flex:none}
   .bubbles button.on .ck{color:var(--apricot)}
-  .fit{margin:22px 0 26px;padding-top:18px;border-top:1px solid var(--line)}
-  .fit-q{font-size:14px;font-weight:600;margin-bottom:10px}
-  .fit-tabs{display:flex;flex-wrap:wrap;gap:6px}
-  .fit-tabs button{border:1px solid #E8DCD8;background:transparent;border-radius:999px;padding:7px 14px;font:500 13px/1 var(--sans);color:var(--espresso);cursor:pointer;transition:background .2s,border-color .2s}
-  .fit-tabs button[aria-selected="true"]{background:var(--white);border-color:var(--espresso);box-shadow:0 0 0 .5px var(--espresso)}
-  .fit-panel{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .fit-panel h3{font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
-  .fit-panel p{font-size:14px;line-height:1.55;color:#4A4243}
-  .fit-panel ul{list-style:none;margin-top:10px;display:grid;gap:6px}
-  .fit-panel li{display:flex;gap:10px;font-size:13.5px;line-height:1.45}
-  .fit-panel li b{flex:none;min-width:78px;font-weight:600;color:#B5583C}
-  .fit-panel small{display:block;margin-top:10px;font-size:11.5px;color:var(--muted)}
 
   /* Buy box */
   .proof{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -174,7 +163,7 @@
   .plan:focus-within{outline:2px solid var(--gold);outline-offset:3px}
   .cta{width:100%;height:52px;font-size:12px;margin-top:4px}
 
-  .fix-answer{min-height:20px;margin:10px 2px 22px;font-size:12.5px;font-weight:500}
+  .fix-answer{min-height:20px;margin:10px 2px 26px;font-size:12.5px;font-weight:500}
   .fix-answer .hint{color:var(--muted);font-weight:400}
   .fix-answer i{font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--cranberry);border-radius:999px;padding:4px 8px;margin-right:8px}
   .kit-badge{display:flex;align-items:center;gap:14px;margin:16px 0 18px}
@@ -414,8 +403,6 @@
   @media (max-width: 640px){
     .wrap,.wrap-wide{padding:0 16px}
     .bubbles > *{font-size:13px;padding:8px 14px 8px 12px}
-    .fit-tabs button{font-size:12px;padding:7px 11px}
-    .fit-panel li b{min-width:64px}
     .anno{height:70px}
     .an{top:10px;width:31%}
     .an:nth-child(2){left:59% !important}
@@ -614,8 +601,9 @@
         </div>
 
         <span class="eyebrow-pill">Limited Holiday Welcome Kit</span>
-        <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
-        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.* Made for women whose hormones are changing the rules: three small steps, about 30 seconds a day.</p>
+        <h1 class="ptitle">The Calm &amp; Deep Sleep Kit</h1>
+        <p class="for-who">For women 35+ navigating stress &amp; hormonal change</p>
+        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.* Just three small steps, about 30 seconds a day.</p>
 
         <div class="bubbles" aria-label="What Glow helps with. Tap a benefit to see which step helps.">
           <button type="button" data-step="1"><svg class="ck"><use href="#i-check"/></svg>Wake up calm, not wired*</button>
@@ -627,16 +615,6 @@
         </div>
         <p class="fix-answer" id="fixAnswer" aria-live="polite"><span class="hint">Tap a benefit to see which step helps.</span></p>
 
-        <div class="fit">
-          <p class="fit-q">Where are you right now?</p>
-          <div class="fit-tabs" role="tablist" aria-label="Where are you right now?">
-            <button type="button" role="tab" aria-selected="true" data-fit="peri">Perimenopause</button>
-            <button type="button" role="tab" aria-selected="false" data-fit="meno">Menopause</button>
-            <button type="button" role="tab" aria-selected="false" data-fit="glp">On a GLP-1</button>
-            <button type="button" role="tab" aria-selected="false" data-fit="stress">Just stressed</button>
-          </div>
-          <div class="fit-panel" id="fitPanel" role="tabpanel" aria-live="polite"></div>
-        </div>
 
 
         <form id="plans" onsubmit="return false">
@@ -975,7 +953,7 @@
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-inner">
     <div class="sticky-thumb" aria-hidden="true"><img src="images/daily-greens.webp" alt=""><img src="images/midday-clarity.webp" alt=""><img src="images/night-magnesium.webp" alt=""></div>
-    <div class="sticky-name">Glow: The 24-Hour Ritual<small>+ 2 free gifts ($90 value)</small></div>
+    <div class="sticky-name">Glow Calm &amp; Deep Sleep Kit<small>+ 2 free gifts ($90 value)</small></div>
     <div class="sticky-pick">
       <b id="pickTitle">Monthly · Save 25%</b><small id="pickSub">$1.97 a day · free gifts</small>
       <select id="stickySelect" aria-label="Choose plan">
@@ -1036,31 +1014,6 @@
     promo.dataset.focus = b.dataset.step;
     answer.innerHTML = STEPS[b.dataset.step];
   }));
-
-  // "Where are you right now?" - tailored explanation
-  const FIT = {
-    peri: { h: 'Perimenopause: when stress hits harder than it used to.',
-      p: 'Shifting hormones can make stress, sleep, and digestion feel less predictable. Glow gives each tricky moment its own small step.*',
-      l: [['Morning','Daily Greens to start calm and feel less puffy.*'],['3 PM','Midday Clarity for the afternoon fog, no caffeine.*'],['Night','Night Magnesium to help you wind down, no melatonin.*']] },
-    meno: { h: 'Menopause: for the 3 AM wake-ups and the foggy afternoons.',
-      p: 'Many women find sleep and focus change after menopause. Glow is built around those exact moments of the day.*',
-      l: [['Night','Night Magnesium for deeper, steadier sleep.*'],['3 PM','Midday Clarity when focus fades.*'],['Morning','Daily Greens for calm energy and less bloat.*']] },
-    glp: { h: 'On a GLP-1: an easy daily habit when you are eating less.',
-      p: 'Smaller meals can mean fewer greens. One scoop in water is a simple way to keep greens in your day, with no caffeine or added sugar in the greens.',
-      l: [['Morning','1 scoop of Daily Greens in water.'],['3 PM','2 Midday Clarity gummies.'],['Night','3 Night Magnesium capsules.']],
-      s: 'Taking a GLP-1 or any prescription? Check with your prescriber before starting a new supplement.' },
-    stress: { h: 'Just stressed: no big change, just a lot on your plate.',
-      p: 'Busy months keep your stress switched on. Glow helps you feel steady from morning to night, without more coffee or sleep aids.*',
-      l: [['Morning','Calm, steady start.*'],['3 PM','Clear head, no crash.*'],['Night','Deeper sleep.*']] }
-  };
-  const fitPanel = document.getElementById('fitPanel');
-  function showFit(k){
-    const f = FIT[k];
-    fitPanel.innerHTML = '<h3>' + f.h + '</h3><p>' + f.p + '</p><ul>' + f.l.map(([t, d]) => '<li><b>' + t + '</b><span>' + d + '</span></li>').join('') + '</ul>' + (f.s ? '<small>' + f.s + '</small>' : '');
-    document.querySelectorAll('.fit-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.fit === k));
-  }
-  document.querySelectorAll('.fit-tabs button').forEach(b => b.addEventListener('click', () => showFit(b.dataset.fit)));
-  showFit('peri');
 
   const sticky = document.getElementById('stickyCta');
   new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(btn);
