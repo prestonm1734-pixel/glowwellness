@@ -116,7 +116,6 @@
   .clock{color:var(--muted);font-variant-numeric:tabular-nums}
   .clock b{color:var(--cranberry);font-weight:600}
   .gift em{display:block;font-style:normal;font-weight:600;color:var(--cranberry);margin-top:2px}
-  .assure{text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px}
   .opt-label{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;color:var(--muted)}
   .flavors{display:flex;gap:8px;margin-bottom:20px}
   .flavor{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--espresso);border-radius:10px;background:var(--white);padding:6px 16px 6px 6px;font-size:13px}
@@ -150,6 +149,40 @@
   .plan:has(input:checked) .plan-details{display:block}
   .plan:focus-within{outline:2px solid var(--gold);outline-offset:3px}
   .cta{width:100%;height:52px;font-size:12px;margin-top:4px}
+
+  /* Trust stack under CTA */
+  .trust-wrap{margin-top:18px}
+  .trust-label{text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+  .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .badges li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:11px;font-weight:600;line-height:1.3}
+  .b-ic{width:44px;height:44px;border-radius:50%;background:var(--white);border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--cranberry)}
+  .b-ic svg{width:21px;height:21px}
+  .tcard{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;text-decoration:none;font-size:12.5px;line-height:1.45;transition:border-color .2s}
+  a.tcard:hover{border-color:var(--line-strong)}
+  .tcard.warm{background:#FFF8EC;border-color:#F1E3C6}
+  .tc-ic{flex:none;width:22px;height:22px;color:var(--cranberry)}
+  .tc-body{flex:1;color:#4A4243}
+  .tc-body b{color:var(--espresso);font-weight:600;font-size:13px}
+  .tc-body small{display:block;font-size:12px;color:var(--muted)}
+  .tc-tag{display:inline-block;background:var(--hero);border:1px solid var(--line);border-radius:4px;font-size:9.5px;font-weight:600;letter-spacing:.1em;padding:1px 6px;margin-left:4px;vertical-align:1px;color:var(--espresso)}
+  .tc-link{flex:none;font-size:12px;font-weight:500;color:var(--cranberry)}
+  .assure{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
+  .assure b{font-size:11.5px;font-weight:600}
+
+  /* ---------- Quality ---------- */
+  .quality{background:var(--espresso);color:var(--oat)}
+  .quality .eyebrow{color:var(--apricot)}
+  .quality h2{color:var(--white)}
+  .quality h2 em{color:var(--apricot)}
+  .quality .lede{color:#B9AEA9}
+  .q-head{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:end}
+  .q-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid #3A3334}
+  .q-grid article{padding:28px 28px 8px 0}
+  .q-grid article + article{padding-left:28px;border-left:1px solid #3A3334}
+  .q-grid svg{width:28px;height:28px;color:var(--apricot)}
+  .q-grid h3{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--white);margin:18px 0 8px}
+  .q-grid p{font-size:13.5px;color:#B9AEA9}
+  .q-note{margin-top:40px;font-size:11px;color:#8C8280;max-width:640px}
 
   /* ---------- Ritual ---------- */
   .ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
@@ -280,6 +313,10 @@
     .ritual-grid,.reviews{grid-template-columns:1fr}
     .pain-grid,.why-grid{grid-template-columns:1fr;gap:36px}
     .pain-intro{position:static}
+    .q-head{grid-template-columns:1fr;gap:16px}
+    .q-grid{grid-template-columns:1fr 1fr}
+    .q-grid article:nth-child(3){padding-left:0;border-left:0}
+    .q-grid article:nth-child(n+3){border-top:1px solid #3A3334}
     .benefit-grid{grid-template-columns:1fr 1fr;gap:0 28px}
     .timeline{grid-template-columns:1fr;gap:40px}
     .timeline::before{display:none}
@@ -311,6 +348,13 @@
     .compare th,.compare td{padding:12px 10px}
     .card img{height:160px}
     .benefit-grid{grid-template-columns:1fr}
+    .badges li{font-size:10px}
+    .b-ic{width:38px;height:38px}
+    .tcard{padding:12px;gap:10px}
+    .tc-link{display:none}
+    .q-grid{grid-template-columns:1fr}
+    .q-grid article,.q-grid article + article{padding:22px 0 6px;border-left:0}
+    .q-grid article + article{border-top:1px solid #3A3334}
     .day li{grid-template-columns:72px 1fr;gap:12px;padding:18px 0}
     .day h3{font-size:17px}
     .why-points li{grid-template-columns:64px 1fr}
@@ -336,6 +380,12 @@
     <radialGradient id="berry" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8A8A"/><stop offset=".45" stop-color="#C4202B"/><stop offset="1" stop-color="#6A0E14"/></radialGradient>
   </defs>
 <symbol id="laurel" viewBox="6 4 22 64"><g fill="currentColor"><ellipse cx="25.0" cy="59.6" rx="2.6" ry="6" transform="rotate(230 25.0 59.6)"/><ellipse cx="17.1" cy="53.9" rx="2.6" ry="6" transform="rotate(252 17.1 53.9)"/><ellipse cx="11.9" cy="45.7" rx="2.6" ry="6" transform="rotate(273 11.9 45.7)"/><ellipse cx="10.0" cy="36.2" rx="2.6" ry="6" transform="rotate(294 10.0 36.2)"/><ellipse cx="11.7" cy="26.7" rx="2.6" ry="6" transform="rotate(316 11.7 26.7)"/><ellipse cx="16.8" cy="18.4" rx="2.6" ry="6" transform="rotate(338 16.8 18.4)"/><ellipse cx="24.6" cy="12.6" rx="2.6" ry="6" transform="rotate(359 24.6 12.6)"/></g></symbol>
+  <symbol id="i-facility" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dcheck" viewBox="0 0 24 24"><path d="M2.5 12.5l4.5 4.5L17 6.5M11 16l1 1L21.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="garland" viewBox="-20 -30 380 320">
 <path d="M0,10Q150,40 330,30M0,60Q110,140 250,210M10,0Q60,110 90,260M120,40Q200,90 230,150M150,30Q230,0 290,-10M40,100Q30,180 10,250" stroke="#5B3A22" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -506,7 +556,25 @@
           <button class="btn cta" id="ctaBtn" type="submit">Claim My Holiday Kit · $59/mo</button>
         </form>
 
-        <p class="assure">90-day money-back guarantee · Free shipping before Dec 25 · Cancel anytime</p>
+        <div class="trust-wrap">
+          <p class="trust-label">Made to a higher standard</p>
+          <ul class="badges">
+            <li><span class="b-ic"><svg><use href="#i-facility"/></svg></span>FDA-registered<br>facilities</li>
+            <li><span class="b-ic"><svg><use href="#i-shield"/></svg></span>GMP-certified<br>manufacturing</li>
+            <li><span class="b-ic"><svg><use href="#i-flask"/></svg></span>Certificate of<br>Analysis</li>
+            <li><span class="b-ic"><svg><use href="#i-leaf"/></svg></span>Zero caffeine<br>&amp; melatonin</li>
+          </ul>
+          <a class="tcard" href="#quality">
+            <svg class="tc-ic"><use href="#i-dcheck"/></svg>
+            <span class="tc-body"><b>Quality-verified</b> <span class="tc-tag">COA</span><small>Every product is backed by a Certificate of Analysis</small></span>
+            <span class="tc-link">How it's made &rarr;</span>
+          </a>
+          <div class="tcard warm">
+            <svg class="tc-ic"><use href="#i-return"/></svg>
+            <span class="tc-body"><b>Risk-free for 90 days</b> &mdash; if Glow isn't for you, we'll refund your order.</span>
+          </div>
+          <p class="assure"><b>90-day money-back guarantee</b><b>Free shipping</b><b>Cancel anytime</b></p>
+        </div>
       </div>
     </div>
   </div>
@@ -630,6 +698,26 @@
       <a href="#buy" class="btn">Claim My Holiday Kit</a>
       <p>2 free full-size gifts ($90 value) · Free shipping before Dec 25</p>
     </div>
+  </div>
+</section>
+
+<!-- Quality -->
+<section class="quality" id="quality">
+  <div class="wrap">
+    <div class="q-head">
+      <div>
+        <span class="eyebrow">Quality &amp; safety</span>
+        <h2>Made to a higher standard. <em>From ingredient to bottle.</em></h2>
+      </div>
+      <p class="lede">What goes into your body every day should be held to clinical standards. Every Glow product is made in FDA-registered, GMP-certified facilities, with quality checks from raw ingredient to sealed bottle.</p>
+    </div>
+    <div class="q-grid">
+      <article><svg><use href="#i-facility"/></svg><h3>FDA-registered facilities</h3><p>Glow is produced in facilities registered with the U.S. Food and Drug Administration.</p></article>
+      <article><svg><use href="#i-shield"/></svg><h3>GMP-certified manufacturing</h3><p>Made under Good Manufacturing Practices for consistent identity, purity, and strength.</p></article>
+      <article><svg><use href="#i-flask"/></svg><h3>Certificate of Analysis</h3><p>Every product is backed by a Certificate of Analysis documenting its quality testing.</p></article>
+      <article><svg><use href="#i-leaf"/></svg><h3>Nothing you don't need</h3><p>Zero caffeine, zero melatonin, and zero sugar in our greens. Just the ritual.</p></article>
+    </div>
+    <p class="q-note">FDA registration applies to manufacturing facilities and does not mean the FDA has approved these products. Dietary supplements are not FDA-approved.</p>
   </div>
 </section>
 
