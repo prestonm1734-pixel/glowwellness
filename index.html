@@ -77,13 +77,13 @@
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
   .thumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
   .thumb img{width:100%;mix-blend-mode:multiply}
-  .thumb.bundle{padding:0;align-items:center;background:#F4EAE8}
+  .thumb.bundle{padding:0;align-items:center;background:#F6EEED}
   .thumb.bundle img{width:100%;height:100%;object-fit:cover;margin:0}
   .thumb.bundle img.old{width:44%;margin:0 -6%}
   .thumb.active{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
-  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F4EAE8}
+  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F6EEED}
   .promo > *{position:relative}
   .promo .garland{position:absolute;width:24%;opacity:.95}
   .promo .garland.tl{left:-5%;top:-5%}
@@ -445,6 +445,8 @@
     .an:nth-child(3){left:85% !important}
     .an-arrow{width:22px;height:34px}
     .an i,.an span{font-size:9.5px}
+    .an span{white-space:normal}
+    .anno{height:84px}
     .an b{font-size:11px}
     .announce{font-size:11px;padding:7px 12px}
     .announce b{display:block;margin:0 0 1px;font-size:10.5px}
@@ -579,7 +581,7 @@
         <div class="stage">
           <div class="view promo active" data-view="bundle">
             <div class="photo">
-              <img src="images/hero-kit.webp" alt="Glow daily greens with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
+              <img src="images/hero-kit.webp" alt="Glow Daily Greens for Menopause with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
             </div>
             <div class="anno">
               <div class="an" style="left:34%"><svg class="an-arrow" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 98 C24 70 36 34 30 4 M30 4 L23 14 M30 4 L37 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><i>Morning · 1 scoop</i><b>Daily Greens</b><span>Calmer mood, less bloat*</span></div>
