@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glow Menopause Kit</title>
-<meta name="description" content="The Glow Menopause Kit: sleep through the night, clear the brain fog, and feel calmer, with no hormones, caffeine, or melatonin. 2 free gifts + free shipping before Dec 25.">
+<title>M1 Health Menopause Kit</title>
+<meta name="description" content="The M1 Health Menopause Kit: sleep through the night, clear the brain fog, and feel calmer, with no hormones, caffeine, or melatonin. 2 free gifts + free shipping before Dec 25.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --oat:#FAF7F5; --blush:#F7EFEF; --photo:#F6EEED; --sage:#7FA36B; --white:#FFFFFF;
-    --apricot:#E9C9D6; --apricot-soft:#F5E8EE;
+    --oat:#FAF7F5; --blush:#F7EFEF; --photo:#F2E7E7; --sage:#7FA36B; --white:#FFFFFF;
+    --apricot:#D6E3CF; --apricot-soft:#ECF1E8;
     --espresso:#1A1617; --muted:#6B6260; --line:#EDE3E3;
-    --cranberry:#6D1F40; --cranberry-dark:#4E1530; --hero:#F8F2F1; --line-strong:#DDD0D2;
+    --cranberry:#1E4636; --cranberry-dark:#132E24; --hero:#F8F2F1; --line-strong:#DDD0D2;
     --gold:#C9A050; --gold-light:#F5E6C4; --gold-text:#7A5A1C;
     --display:"Inter Tight", "Inter", system-ui, sans-serif;
     --brand:"Fraunces", Georgia, serif;
@@ -52,7 +52,7 @@
   /* ---------- Header ---------- */
   .topbar{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
   .topbar .wrap-wide{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px}
-  .wordmark{font-family:var(--brand);font-weight:600;font-size:28px;letter-spacing:-.035em;text-decoration:none;line-height:1;color:var(--espresso)}
+  .wordmark{font-family:var(--sans);font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;line-height:1;color:var(--cranberry)}
   .nav{display:flex;gap:28px;font-size:13.5px;font-weight:500;align-items:center}
   .nav a{text-decoration:none}
   .nav a:not(.btn):hover{color:var(--cranberry)}
@@ -77,13 +77,13 @@
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
   .thumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
   .thumb img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
-  .thumb.bundle{padding:0;align-items:center;background:#F6EEED}
+  .thumb.bundle{padding:0;align-items:center;background:#F2E7E7}
   .thumb.bundle img{width:100%;height:100%;object-fit:cover;margin:0}
   .thumb.bundle img.old{width:44%;margin:0 -6%}
   .thumb.active{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
-  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F6EEED}
+  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F2E7E7}
   .promo > *{position:relative}
   .promo .garland{position:absolute;width:24%;opacity:.95}
   .promo .garland.tl{left:-5%;top:-5%}
@@ -196,7 +196,7 @@
   .billing li:first-child::before{background:var(--cranberry)}
   .billing i{display:block;font:500 9.5px/1.2 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--espresso);margin-bottom:3px}
   .billing[hidden]{display:none}
-  .guarantee-row{display:flex;gap:12px;align-items:center;background:#FBF3F6;border:1px solid #EFDDE5;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#4A4243;margin-bottom:16px}
+  .guarantee-row{display:flex;gap:12px;align-items:center;background:#F5F8F2;border:1px solid #D9E4D3;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#4A4243;margin-bottom:16px}
   .guarantee-row b{color:var(--espresso);font-weight:600}
   .tc-ic{flex:none;width:22px;height:22px;color:var(--cranberry)}
   .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
@@ -226,13 +226,13 @@
   .daystrip{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:44px}
   .daystrip li{border-radius:16px;padding:20px 16px 18px;display:flex;flex-direction:column;gap:4px;min-height:170px;border:1px solid var(--line)}
   .daystrip li:nth-child(1){background:#FFFCFC}
-  .daystrip li:nth-child(2){background:#F9F1F3}
-  .daystrip li:nth-child(3){background:#F2E3E8}
+  .daystrip li:nth-child(2){background:#F6F8F3}
+  .daystrip li:nth-child(3){background:#EAEFE6}
   .daystrip li:nth-child(4){background:#3A2B2D;border-color:#3A2B2D;color:var(--oat)}
   .daystrip li:nth-child(5){background:var(--espresso);border-color:var(--espresso);color:var(--oat)}
   .daystrip time{font-size:13px;font-weight:600;color:var(--cranberry);letter-spacing:-.005em}
   .daystrip li:nth-child(n+4) time{color:var(--apricot)}
-  .ds-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid rgba(109,31,64,.15);margin:16px 0 0;color:var(--cranberry)}
+  .ds-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid rgba(30,70,54,.15);margin:16px 0 0;color:var(--cranberry)}
   .daystrip li:nth-child(n+4) .ds-ic{background:rgba(255,255,255,.06);border-color:rgba(244,184,154,.3);color:var(--apricot)}
   .ds-ic svg{width:20px;height:20px}
   .daystrip b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em;margin-top:18px}
@@ -241,7 +241,7 @@
   .tried-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px}
   .tried-row .opt-label{margin:0 6px 0 0}
   .nope{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px 6px 7px;font-size:12.5px;font-weight:500;background:var(--white)}
-  .nope svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#F5E6EC;color:var(--cranberry)}
+  .nope svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#E8EFE4;color:var(--cranberry)}
   .nope i{font-style:normal;color:var(--muted);font-weight:400}
 
   /* ---------- How it works: dose chips ---------- */
@@ -320,7 +320,7 @@
   .compare th,.compare td{padding:14px 18px;text-align:center;border-bottom:1px solid var(--line)}
   .compare th:first-child,.compare td:first-child{text-align:left}
   .compare thead th{font-weight:600;font-size:13px;color:var(--muted)}
-  .compare thead th.glow{background:var(--espresso);color:var(--white);font-family:var(--brand);font-size:20px;letter-spacing:-.02em;text-transform:none}
+  .compare thead th.glow{background:var(--espresso);color:var(--white);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .compare td.glow{background:var(--hero);font-weight:600}
   .compare tr:last-child td{border-bottom:0}
   .yes{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cranberry);color:#fff;font-size:10px}
@@ -354,7 +354,7 @@
   details p{color:var(--muted);margin-top:10px;font-size:14px}
 
   /* ---------- Final CTA ---------- */
-  .final{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#8A2D55 0%,var(--cranberry) 45%,var(--cranberry-dark) 100%);color:var(--white);position:relative;overflow:hidden}
+  .final{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#2E5E4A 0%,var(--cranberry) 45%,var(--cranberry-dark) 100%);color:var(--white);position:relative;overflow:hidden}
   .final .garland{width:min(34%,380px)}
   .final .eyebrow{color:var(--gold-light)}
   .final h2{color:var(--white);font-size:clamp(30px,3.4vw,46px);position:relative}
@@ -370,7 +370,7 @@
   .box-item em{font-style:normal;font-weight:600;font-size:15px;margin-top:8px}
   .box-item.free em{color:var(--cranberry)}
   .box-item s{color:var(--muted);font-weight:400;margin-right:4px}
-  .doc{width:96px;height:124px;margin:13px 0 10px;border-radius:6px;background:linear-gradient(160deg,#F5E8EE,#E9C9D6);box-shadow:0 12px 22px -12px rgba(26,22,23,.45);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;text-align:left}
+  .doc{width:96px;height:124px;margin:13px 0 10px;border-radius:6px;background:linear-gradient(160deg,#ECF1E8,#D6E3CF);box-shadow:0 12px 22px -12px rgba(26,22,23,.45);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;text-align:left}
   .doc b{font-size:15px !important;font-weight:700}
   .doc span{font-family:var(--sans) !important;font-weight:500 !important;font-size:9.5px !important;letter-spacing:0 !important;text-transform:none !important;color:#3A2E2B !important;line-height:1.25 !important}
   .free-tag{position:absolute;top:12px;left:12px;background:var(--cranberry);color:#fff !important;font:600 9px/1 var(--mono) !important;letter-spacing:.12em;padding:5px 8px;border-radius:999px;margin:0 !important}
@@ -568,7 +568,7 @@
       <a href="#ritual">How It Works</a>
       <a href="#results">Results</a>
     </nav>
-    <a href="#" class="wordmark" aria-label="Glow home">Glow</a>
+    <a href="#" class="wordmark" aria-label="M1 Health home">M1 Health</a>
     <nav class="nav right" aria-label="More">
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
@@ -586,7 +586,7 @@
         <div class="stage">
           <div class="view promo active" data-view="bundle">
             <div class="photo">
-              <img src="images/hero-kit.webp" alt="Glow Daily Greens for Menopause with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
+              <img src="images/hero-kit.webp" alt="M1 Health Daily Greens for Menopause with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
             </div>
             <div class="anno">
               <div class="an" style="left:34%"><svg class="an-arrow" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 98 C24 70 36 34 30 4 M30 4 L23 14 M30 4 L37 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><i>Morning · 1 scoop</i><b>Daily Greens</b><span>Calmer mood, less bloat*</span></div>
@@ -596,19 +596,19 @@
           </div>
           <div class="view solo" data-view="greens">
             <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/p-greens.webp" alt="Glow daily greens tub">
+            <img src="images/p-greens.webp" alt="M1 Health daily greens tub">
             <span class="tag">Step 1 · Morning</span>
             <p>Mix 1 scoop in water. Helps you feel calm and less bloated.*</p>
           </div>
           <div class="view solo" data-view="clarity">
             <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/p-clarity.webp" alt="Glow midday clarity gummy jar">
+            <img src="images/p-clarity.webp" alt="M1 Health midday clarity gummy jar">
             <span class="tag">Step 2 · 3 PM · Free gift</span>
             <p>Eat 2 gummies. Helps clear brain fog. No caffeine.*</p>
           </div>
           <div class="view solo" data-view="magnesium">
             <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
-            <img src="images/p-magnesium.webp" alt="Glow night magnesium bottle">
+            <img src="images/p-magnesium.webp" alt="M1 Health night magnesium bottle">
             <span class="tag">Step 3 · Night · Free gift</span>
             <p>Take 3 capsules before bed. Helps you sleep all night. No melatonin.*</p>
           </div>
@@ -637,9 +637,9 @@
         <span class="eyebrow-pill">Limited Holiday Welcome Kit</span>
         <h1 class="ptitle">The Menopause Kit</h1>
         <p class="for-who">Sleep through the night. Think clearly. Feel like yourself again.*</p>
-        <p class="pdesc">If you've started to feel like a stranger in your own body, you're not imagining it. The 3 AM wake-ups, the brain fog, the bloat that wasn't there before: menopause changes how your body handles stress. Glow gives each hard moment its own 30-second step. No hormones, no caffeine, no melatonin.*</p>
+        <p class="pdesc">If you've started to feel like a stranger in your own body, you're not imagining it. The 3 AM wake-ups, the brain fog, the bloat that wasn't there before: menopause changes how your body handles stress. M1 Health gives each hard moment its own 30-second step. No hormones, no caffeine, no melatonin.*</p>
 
-        <div class="bubbles" aria-label="How Glow helps in menopause. Tap a benefit to see which step helps.">
+        <div class="bubbles" aria-label="How M1 Health helps in menopause. Tap a benefit to see which step helps.">
           <button type="button" data-step="3"><svg class="ck"><use href="#i-check"/></svg>Sleep through the 3 AM wake-ups*</button>
           <button type="button" data-step="2"><svg class="ck"><use href="#i-check"/></svg>Clear the menopause brain fog*</button>
           <button type="button" data-step="1"><svg class="ck"><use href="#i-check"/></svg>Calmer mood, fewer stress spikes*</button>
@@ -771,7 +771,7 @@
           <li><span>3 PM</span>It drops. You crash and want sugar.</li>
           <li><span>Night</span>Too high. Your mind races. You wake up at 3 AM.</li>
         </ul>
-        <p class="why-close">Most greens are made for 25-year-olds after the gym, not for shifting hormones. Glow is built for your three hardest moments, with one step for each.*</p>
+        <p class="why-close">Most greens are made for 25-year-olds after the gym, not for shifting hormones. M1 Health is built for your three hardest moments, with one step for each.*</p>
       </div>
     </div>
   </div>
@@ -785,30 +785,30 @@
     <p class="lede">One in the morning. One at 3 PM. One at night. About 30 seconds a day. No hormones, no caffeine, no melatonin.*</p>
     <div class="steps-big">
       <article class="sb">
-        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">1</span><img src="images/p-greens.webp" alt="Glow daily greens"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">1</span><img src="images/p-greens.webp" alt="M1 Health daily greens"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 1 · Morning</span>
           <h3>Daily Greens</h3>
           <p class="sb-dose">1 scoop in water</p>
-          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>You wake up tired, tense, and puffy.</p><p class="sb-win"><span>With Glow</span>Start calmer, feel lighter.*</p></div>
+          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>You wake up tired, tense, and puffy.</p><p class="sb-win"><span>With M1 Health</span>Start calmer, feel lighter.*</p></div>
         </div>
       </article>
       <article class="sb">
-        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">2</span><img src="images/p-clarity.webp" alt="Glow midday clarity"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">2</span><img src="images/p-clarity.webp" alt="M1 Health midday clarity"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 2 · 3 PM</span>
           <h3>Midday Clarity</h3>
           <p class="sb-dose">2 gummies</p>
-          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>The fog rolls in. You lose words.</p><p class="sb-win"><span>With Glow</span>Clear head, no caffeine crash.*</p></div>
+          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>The fog rolls in. You lose words.</p><p class="sb-win"><span>With M1 Health</span>Clear head, no caffeine crash.*</p></div>
         </div>
       </article>
       <article class="sb">
-        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">3</span><img src="images/p-magnesium.webp" alt="Glow night magnesium"></div>
+        <div class="sb-img" style="background:#F6EEED"><span class="sb-n">3</span><img src="images/p-magnesium.webp" alt="M1 Health night magnesium"></div>
         <div class="sb-copy">
           <span class="sb-when">Step 3 · Night</span>
           <h3>Night Magnesium</h3>
           <p class="sb-dose">3 capsules before bed</p>
-          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>Wide awake at 3 AM. Again.</p><p class="sb-win"><span>With Glow</span>Wind down and sleep deeper.*</p></div>
+          <div class="sb-pw"><p class="sb-pain"><span>The problem</span>Wide awake at 3 AM. Again.</p><p class="sb-win"><span>With M1 Health</span>Wind down and sleep deeper.*</p></div>
         </div>
       </article>
     </div>
@@ -829,7 +829,7 @@
         <ul><li><svg><use href="#i-x"/></svg>Waking up already exhausted</li><li><svg><use href="#i-x"/></svg>Menopause belly bloat</li><li><svg><use href="#i-x"/></svg>Brain fog and lost words</li><li><svg><use href="#i-x"/></svg>Mood swings, short fuse</li><li><svg><use href="#i-x"/></svg>Wide awake at 3 AM</li><li><svg><use href="#i-x"/></svg>Looking as tired as you feel</li></ul>
       </div>
       <div class="vs-col vs-after">
-        <p class="vs-title">With the Glow Menopause Kit</p>
+        <p class="vs-title">With the M1 Health Menopause Kit</p>
         <ul><li><svg class="ck"><use href="#i-check"/></svg>Waking up calmer*</li><li><svg class="ck"><use href="#i-check"/></svg>Feeling lighter*</li><li><svg class="ck"><use href="#i-check"/></svg>Thinking clearly*</li><li><svg class="ck"><use href="#i-check"/></svg>A steadier mood*</li><li><svg class="ck"><use href="#i-check"/></svg>Sleeping through the night*</li><li><svg class="ck"><use href="#i-check"/></svg>Looking rested again*</li></ul>
       </div>
     </div>
@@ -865,11 +865,11 @@
   <div class="wrap center">
     <span class="eyebrow">Compare</span>
     <h2>1 simple kit. <em>Not 10 bottles.</em></h2>
-    <p class="lede">How Glow compares with the usual ways women try to get through menopause.</p>
+    <p class="lede">How M1 Health compares with the usual ways women try to get through menopause.</p>
     <div class="compare">
       <table>
         <thead>
-          <tr><th></th><th class="glow">Glow</th><th>Lots of pills</th><th>Coffee + melatonin</th></tr>
+          <tr><th></th><th class="glow">M1 Health</th><th>Lots of pills</th><th>Coffee + melatonin</th></tr>
         </thead>
         <tbody>
           <tr><td>Built for menopause moments: morning, 3 PM, night*</td><td class="glow"><span class="yes">✓</span></td><td><span class="no">Partly</span></td><td><span class="no">—</span></td></tr>
@@ -906,7 +906,7 @@
       </div>
       <div class="step">
         <div class="dot">90<small>days</small></div>
-        <h3>Glow again</h3>
+        <h3>You again</h3>
         <div class="when">Month 3</div>
         <div class="chips"><span>Sleeping through</span><span>Thinking clearly</span><span>Feeling like you</span></div>
       </div>
@@ -958,14 +958,14 @@
   <div class="wrap">
     <div class="center"><span class="eyebrow">Questions</span><h2>Easy answers</h2></div>
     <div class="faq">
-      <details><summary>Is this for perimenopause or menopause?</summary><p>Both. Glow is made for women going through perimenopause, menopause, and the years after, when sleep, mood, focus, and digestion often change.*</p></details>
-      <details><summary>Does it help with hot flashes?</summary><p>Glow isn't designed for hot flashes, and we won't pretend it is. It's built for the sleep, stress, brain fog, and bloat that often come with menopause.*</p></details>
-      <details><summary>Can I take it with HRT?</summary><p>Glow contains no hormones. If you're on HRT or any medication, check with your doctor before you start.</p></details>
+      <details><summary>Is this for perimenopause or menopause?</summary><p>Both. M1 Health is made for women going through perimenopause, menopause, and the years after, when sleep, mood, focus, and digestion often change.*</p></details>
+      <details><summary>Does it help with hot flashes?</summary><p>M1 Health isn't designed for hot flashes, and we won't pretend it is. It's built for the sleep, stress, brain fog, and bloat that often come with menopause.*</p></details>
+      <details><summary>Can I take it with HRT?</summary><p>M1 Health contains no hormones. If you're on HRT or any medication, check with your doctor before you start.</p></details>
       <details><summary>What do I get?</summary><p>Your first order comes with Daily Greens. You also get 2 free full-size gifts: Midday Clarity and Night Magnesium ($90 value). Shipping is free.</p></details>
       <details><summary>When does the deal end?</summary><p>December 25, or when the gifts run out.</p></details>
       <details><summary>When will I feel it?</summary><p>Everyone is different. Many women feel a change in a few weeks. The full effect builds over 2 to 3 months. You have 90 days to try it.*</p></details>
       <details><summary>Can I stop anytime?</summary><p>Yes. Skip or stop online, anytime. No calls. No fees.</p></details>
-      <details><summary>Is it safe with my medicine?</summary><p>Glow has no hormones, no caffeine, and no melatonin. If you take medicine, are pregnant, or are nursing, ask your doctor first.</p></details>
+      <details><summary>Is it safe with my medicine?</summary><p>M1 Health has no hormones, no caffeine, and no melatonin. If you take medicine, are pregnant, or are nursing, ask your doctor first.</p></details>
       <details><summary>What if I don't like it?</summary><p>Tell us within 90 days and we'll give you your money back. You keep the free gifts.</p></details>
     </div>
   </div>
@@ -981,19 +981,19 @@
     <p class="lede">Better nights, clearer days, and a calmer you, in one box. Plus 3 free gifts this December.*</p>
     <div class="box" aria-label="What's in your Menopause Kit">
       <div class="box-item">
-        <img src="images/p-greens.webp" alt="Glow daily greens">
+        <img src="images/p-greens.webp" alt="M1 Health daily greens">
         <b>Daily Greens</b><span>Step 1 · Morning</span><em>$79</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
       <div class="box-item free">
         <span class="free-tag">Free</span>
-        <img src="images/p-clarity.webp" alt="Glow midday clarity gummies">
+        <img src="images/p-clarity.webp" alt="M1 Health midday clarity gummies">
         <b>Midday Clarity</b><span>Step 2 · 3 PM</span><em><s>$48</s> $0</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
       <div class="box-item free">
         <span class="free-tag">Free</span>
-        <img src="images/p-magnesium.webp" alt="Glow night magnesium">
+        <img src="images/p-magnesium.webp" alt="M1 Health night magnesium">
         <b>Night Magnesium</b><span>Step 3 · Night</span><em><s>$42</s> $0</em>
       </div>
       <span class="plus" aria-hidden="true">+</span>
@@ -1010,17 +1010,17 @@
 </section>
 
 <footer>
-  <span class="wordmark">Glow</span>
+  <span class="wordmark">M1 Health</span>
   <p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   <p>Results vary. Your plan renews every 30 days at $59 until you stop it. Free gifts come with your first order placed before Dec 25, while supplies last.</p>
-  <p>© 2026 Glow</p>
+  <p>© 2026 M1 Health</p>
 </footer>
 
 <!-- Sticky bottom bar -->
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-inner">
     <div class="sticky-thumb" aria-hidden="true"><img src="images/p-greens.webp" alt=""><img src="images/p-clarity.webp" alt=""><img src="images/p-magnesium.webp" alt=""></div>
-    <div class="sticky-name">Glow Menopause Kit<small>+ 2 free gifts ($90 value)</small></div>
+    <div class="sticky-name">M1 Health Menopause Kit<small>+ 2 free gifts ($90 value)</small></div>
     <div class="sticky-pick">
       <b id="pickTitle">Monthly · Save 25%</b><small id="pickSub">$1.97 a day · free gifts</small>
       <select id="stickySelect" aria-label="Choose plan">
