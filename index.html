@@ -64,7 +64,7 @@
   .gallery{position:sticky;top:80px;padding-right:40px}
   .buy{border-left:1px solid var(--line);padding-left:40px}
 
-  .stage{display:grid;border-radius:18px;overflow:hidden;background:radial-gradient(110% 80% at 50% 35%,#FFFBF7 0%,#FBEDE4 60%,#F6DFD2 100%)}
+  .stage{display:grid;border-radius:18px;overflow:hidden;background:radial-gradient(110% 80% at 50% 35%,#FFFDFB 0%,#FBEFE6 55%,#F6DCCB 100%)}
   .view{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s;position:relative}
   .view.active{opacity:1;visibility:visible}
   .garland{position:absolute;width:36%;aspect-ratio:380/320;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(35,31,32,.18))}
@@ -78,37 +78,37 @@
   .thumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
   .thumb img{width:100%;mix-blend-mode:multiply}
   .thumb.bundle img{width:44%;margin:0 -6%}
-  .thumb.active{border-color:var(--cranberry);box-shadow:inset 0 0 0 1px var(--cranberry)}
+  .thumb.active{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
   .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 0;overflow:hidden}
-  .promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(122,18,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(122,18,32,.055) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);pointer-events:none}
+  .promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(181,88,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(181,88,60,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);pointer-events:none}
   .promo > *{position:relative}
   .promo .garland{position:absolute;width:24%;opacity:.95}
   .promo .garland.tl{left:-5%;top:-5%}
   .promo .garland.tr{right:-5%;top:-5%}
   .p-meta{display:flex;justify-content:center;align-items:center;gap:14px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
-  .xmas-pill{background:var(--cranberry);color:var(--white);font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .xmas-pill{background:var(--apricot);color:var(--espresso);font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
   .promo h2{font-size:clamp(28px,3vw,44px);line-height:1;margin:18px 0 8px;color:var(--espresso);letter-spacing:-.035em}
   .trio-wrap{position:relative;width:92%;margin-top:30px;padding-top:9%}
   .arc{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
-  .arc-line{fill:none;stroke:var(--cranberry);stroke-width:1;stroke-dasharray:2 5;opacity:.6}
-  .arc-pt circle{fill:var(--white);stroke:var(--cranberry);stroke-width:1.5}
-  .arc-pt text{font:500 13px var(--mono);fill:var(--cranberry);text-anchor:middle;letter-spacing:.06em}
+  .arc-line{fill:none;stroke:#B5583C;stroke-width:1;stroke-dasharray:2 5;opacity:.6}
+  .arc-pt circle{fill:var(--white);stroke:#B5583C;stroke-width:1.5}
+  .arc-pt text{font:500 13px var(--mono);fill:#B5583C;text-anchor:middle;letter-spacing:.06em}
   .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
   .trio::after{content:"";position:absolute;left:6%;right:6%;bottom:3%;height:18px;background:radial-gradient(ellipse at center,rgba(35,31,32,.22),transparent 70%);z-index:-1}
   .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
   .trio img:nth-child(2){width:41%;position:relative;z-index:1}
-  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:88%;margin:10px 0 22px;border-top:1px solid rgba(122,18,32,.18)}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:88%;margin:10px 0 22px;border-top:1px solid rgba(181,88,60,.22)}
   .specs div{padding:12px 6px 0;display:flex;flex-direction:column;gap:2px}
-  .specs div + div{border-left:1px solid rgba(122,18,32,.12)}
-  .specs i{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:var(--cranberry);margin-bottom:4px}
+  .specs div + div{border-left:1px solid rgba(181,88,60,.16)}
+  .specs i{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#B5583C;margin-bottom:4px}
   .specs b{font-family:var(--display);font-weight:500;font-size:clamp(13px,1.2vw,16px);letter-spacing:-.015em}
   .specs span{font-size:11.5px;color:var(--muted)}
   .offer-band{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--espresso);color:var(--oat);padding:14px 20px}
   .ob-tag{font:500 9.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--apricot);text-align:left}
   .ob-main{font-family:var(--display);font-size:clamp(15px,1.5vw,20px);font-weight:500;letter-spacing:-.02em}
-  .ob-price{background:linear-gradient(135deg,#EBD08F,#C9A050 60%,#B08637);color:var(--espresso);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500;white-space:nowrap}
+  .ob-price{background:var(--apricot);color:var(--espresso);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:500;white-space:nowrap}
   .ob-price b{font-weight:700;font-size:13px}
 
   /* Buy box: spec capsule + problem/result card */
