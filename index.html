@@ -160,6 +160,50 @@
   .card p{color:var(--muted);font-size:13.5px;margin:8px 0 16px}
   .card .tag{align-self:flex-start;background:var(--hero);color:var(--espresso);border-radius:999px;padding:5px 11px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 
+  /* ---------- Pain ---------- */
+  .pain-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+  .pain-intro{position:sticky;top:96px}
+  .tried{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
+  .tried ul{list-style:none;font-size:13.5px;color:var(--muted)}
+  .tried li{padding:7px 0;border-bottom:1px solid var(--line)}
+  .tried li b{color:var(--espresso);font-weight:600}
+  .day{list-style:none;border-top:1px solid var(--espresso)}
+  .day li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .day time{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--cranberry);font-variant-numeric:tabular-nums;padding-top:3px}
+  .day h3{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em}
+  .day p{color:var(--muted);font-size:14px;margin-top:4px;max-width:440px}
+
+  /* ---------- Why ---------- */
+  .why-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .chart-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 14px}
+  .chart-card svg{width:100%;height:auto;display:block;overflow:visible}
+  .legend{display:flex;gap:18px;font-size:11.5px;font-weight:500;margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend span::before{content:"";width:18px;height:0;border-top:2px solid var(--cranberry)}
+  .legend .lg-bal::before{border-top:2px dashed #A99C97}
+  .grid-lines line{stroke:var(--line);stroke-width:1}
+  .curve-bal{fill:none;stroke:#A99C97;stroke-width:2;stroke-dasharray:6 6}
+  .curve-str{fill:none;stroke:var(--cranberry);stroke-width:2.5}
+  .pt{fill:var(--white);stroke:var(--cranberry);stroke-width:2}
+  .ann{font:600 11px var(--sans);fill:var(--espresso)}
+  .ticks text{font:500 10.5px var(--sans);fill:var(--muted);text-anchor:middle}
+  .chart-card figcaption{font-size:10.5px;color:var(--muted);margin-top:6px}
+  .why-points{list-style:none;margin:22px 0 18px;border-top:1px solid var(--line)}
+  .why-points li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .why-points span{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cranberry);padding-top:3px}
+  .why-close{font-size:14px;font-weight:600}
+
+  /* ---------- Benefits ---------- */
+  .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:44px}
+  .benefit{border-top:1px solid var(--line-strong);padding:24px 0 30px;display:flex;flex-direction:column}
+  .benefit .num{font-size:11px;font-weight:600;color:var(--cranberry);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .benefit h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+  .benefit p{color:var(--muted);font-size:14px;flex:1}
+  .benefit .via{margin-top:14px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--espresso)}
+  .benefit .via::before{content:"via ";color:var(--muted);font-weight:500}
+  .mid-cta{text-align:center;margin-top:36px}
+  .mid-cta p{font-size:12px;color:var(--muted);margin-top:12px}
+
   /* ---------- Compare ---------- */
   .compare{margin-top:44px;border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
   .compare table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -234,6 +278,9 @@
     .gallery{position:relative;top:0;padding-right:0}
     .buy{border-left:0;padding-left:0}
     .ritual-grid,.reviews{grid-template-columns:1fr}
+    .pain-grid,.why-grid{grid-template-columns:1fr;gap:36px}
+    .pain-intro{position:static}
+    .benefit-grid{grid-template-columns:1fr 1fr;gap:0 28px}
     .timeline{grid-template-columns:1fr;gap:40px}
     .timeline::before{display:none}
     .sticky-name{display:none}
@@ -263,6 +310,14 @@
     .compare table{font-size:12.5px;min-width:500px}
     .compare th,.compare td{padding:12px 10px}
     .card img{height:160px}
+    .benefit-grid{grid-template-columns:1fr}
+    .day li{grid-template-columns:72px 1fr;gap:12px;padding:18px 0}
+    .day h3{font-size:17px}
+    .why-points li{grid-template-columns:64px 1fr}
+    .chart-card{padding:16px 12px 10px}
+    .ann{font-size:19px}
+    .ticks text{font-size:16px}
+    .ann-wide{display:none}
     .sticky-inner{padding:8px 12px;gap:8px}
     .sticky-thumb{display:none}
     .sticky-pick{padding:6px 28px 6px 10px;background-position:right 10px center}
@@ -315,7 +370,7 @@
   <div class="wrap-wide">
     <nav class="nav left" aria-label="Page sections">
       <a href="#ritual">The Ritual</a>
-      <a href="#compare">Why Glow</a>
+      <a href="#why">Why Glow</a>
       <a href="#results">Results</a>
     </nav>
     <a href="#" class="wordmark" aria-label="Glow home">Glow</a>
@@ -457,12 +512,78 @@
   </div>
 </section>
 
+<!-- Pain: a day on high cortisol -->
+<section class="bg-white" id="struggles">
+  <div class="wrap">
+    <div class="pain-grid">
+      <div class="pain-intro">
+        <span class="eyebrow">Sound familiar?</span>
+        <h2>You're not "just tired." <em>Your rhythm is off.</em></h2>
+        <p class="lede">Between work, family, and everything December asks of you, stress hormones stay switched on long after they should. And it shows up at the same times, every single day.</p>
+        <div class="tried">
+          <span class="opt-label">What you've probably tried</span>
+          <ul>
+            <li><b>Another coffee.</b> Energy for an hour, then a harder crash.</li>
+            <li><b>Melatonin.</b> Asleep fast, groggy all morning.</li>
+            <li><b>A cabinet of bottles.</b> Ten supplements, no plan, no change.</li>
+          </ul>
+        </div>
+      </div>
+      <ol class="day" aria-label="A day on high cortisol">
+        <li><time>6:45 AM</time><div><h3>Wired, but exhausted</h3><p>You wake up already tense, reach for coffee before your feet hit the floor, and still feel foggy.</p></div></li>
+        <li><time>1:00 PM</time><div><h3>Bloated and puffy</h3><p>After lunch, or the third holiday party this week, your waistband feels tight and everything feels heavy.</p></div></li>
+        <li><time>3:00 PM</time><div><h3>The afternoon crash</h3><p>Brain fog rolls in. You lose words mid-sentence and reach for sugar or a second latte.</p></div></li>
+        <li><time>10:30 PM</time><div><h3>Tired, but can't switch off</h3><p>Your body is done for the day. Your mind is still running through tomorrow's list.</p></div></li>
+        <li><time>3:00 AM</time><div><h3>Wide awake. Again.</h3><p>You wake up hot or anxious and stare at the ceiling until the alarm goes off.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Why it happens: cortisol curve -->
+<section class="bg-blush" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <figure class="chart-card">
+        <div class="legend"><span class="lg-bal">Balanced rhythm</span><span class="lg-str">Stressed rhythm</span></div>
+        <svg viewBox="0 0 600 280" role="img" aria-label="Illustrative chart: a balanced cortisol rhythm peaks in the morning and falls at night; a stressed rhythm is flat in the morning, dips at 3 PM and rises at night with a spike around 3 AM.">
+          <g class="grid-lines">
+            <line x1="40" y1="230" x2="580" y2="230"/>
+            <line x1="40" y1="160" x2="580" y2="160"/>
+            <line x1="40" y1="90" x2="580" y2="90"/>
+          </g>
+          <path class="curve-bal" d="M40,130 C62,60 88,40 120,42 C190,48 300,140 390,182 C450,208 500,218 525,214 C552,208 568,182 580,160"/>
+          <path class="curve-str" d="M40,170 C70,140 100,110 140,110 C190,112 215,170 245,170 C285,170 330,128 395,122 C440,118 470,112 490,92 C500,80 508,74 515,80 C535,100 560,128 580,140"/>
+          <circle class="pt" cx="245" cy="170" r="5"/><text class="ann" x="245" y="196" text-anchor="middle">3 PM crash</text>
+          <circle class="pt" cx="513" cy="77" r="5"/><text class="ann" x="513" y="58" text-anchor="middle">3 AM wake-up</text>
+          <g class="ann-wide"><circle class="pt" cx="70" cy="146" r="5"/><text class="ann" x="78" y="186" text-anchor="start">Flat, foggy mornings</text></g>
+          <g class="ticks">
+            <text x="40" y="256">6 AM</text><text x="175" y="256">12 PM</text><text x="243" y="256">3 PM</text><text x="378" y="256">9 PM</text><text x="513" y="256">3 AM</text>
+          </g>
+        </svg>
+        <figcaption>Illustrative only. Not a measurement of any individual.</figcaption>
+      </figure>
+      <div class="why-copy">
+        <span class="eyebrow">Why it happens</span>
+        <h2>Cortisol should rise and fall. <em>Stress keeps it stuck.</em></h2>
+        <p class="lede">Cortisol is meant to peak in the morning to wake you up, then ease off all day so you can rest at night. Ongoing stress, short sleep, and the hormone shifts many women notice from their late 30s onward can flatten that curve: too low when you need energy, too high when you need sleep.*</p>
+        <ul class="why-points">
+          <li><span>Morning</span>A sluggish rise means wired-but-tired starts and bloat that lingers.</li>
+          <li><span>3 PM</span>An afternoon dip brings brain fog, cravings, and the coffee spiral.</li>
+          <li><span>Night</span>A late rise keeps your mind racing and wakes you at 3 AM.</li>
+        </ul>
+        <p class="why-close">Glow is designed to support each moment of that curve, with a product for each one.*</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 24-hour ritual -->
-<section class="bg-blush" id="ritual">
+<section class="bg-white" id="ritual">
   <div class="wrap center">
-    <span class="eyebrow">The 24-Hour Ritual</span>
-    <h2>Three moments. <em>One calm December.</em></h2>
-    <p class="lede">Your cortisol follows a daily curve, and the holidays push it everywhere. Glow is built around the three times it tends to feel off: the morning rush, the 3 PM slump, and the 3 AM wake-up.*</p>
+    <span class="eyebrow">The solution</span>
+    <h2>One ritual for every moment <em>your cortisol slips.</em></h2>
+    <p class="lede">Three products, timed to the three moments your day tends to fall apart: the morning rush, the 3 PM slump, and the 3 AM wake-up. No caffeine, no melatonin, no guesswork.*</p>
     <div class="ritual-grid">
       <article class="card">
         <span class="time">Morning, 7 AM</span>
@@ -485,6 +606,29 @@
         <p>Three capsules before bed. Gentle magnesium glycinate helps you unwind, sleep deeply, and stay asleep through the 3 AM wake-up.*</p>
         <span class="tag">Deep sleep, no melatonin</span>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="bg-blush" id="benefits">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">The benefits</span>
+      <h2>What changes <em>when your rhythm does.</em></h2>
+      <p class="lede">Small, daily support at the three moments that matter, adding up to how you feel all day.*</p>
+    </div>
+    <div class="benefit-grid">
+      <article class="benefit"><span class="num">01</span><h3>Calmer mornings</h3><p>Wake up steady instead of wired, and start the day without needing three coffees to feel human.*</p><span class="via">Daily greens</span></article>
+      <article class="benefit"><span class="num">02</span><h3>Less bloat</h3><p>Feel lighter after meals, even in party season, with digestive support in every morning scoop.*</p><span class="via">Daily greens</span></article>
+      <article class="benefit"><span class="num">03</span><h3>Clear afternoons</h3><p>Stay sharp through 3 PM with lion's mane and reishi, and skip the second latte and the crash after it.*</p><span class="via">Midday clarity</span></article>
+      <article class="benefit"><span class="num">04</span><h3>Steadier mood</h3><p>Fewer stress spikes and more patience for the people and the to-do list in front of you.*</p><span class="via">The full ritual</span></article>
+      <article class="benefit"><span class="num">05</span><h3>Deeper sleep</h3><p>Fall asleep more easily and stay asleep past 3 AM, without melatonin or a groggy morning.*</p><span class="via">Night magnesium</span></article>
+      <article class="benefit"><span class="num">06</span><h3>A visible glow</h3><p>When sleep and stress improve, it shows: brighter, more rested-looking skin.*</p><span class="via">The full ritual</span></article>
+    </div>
+    <div class="mid-cta">
+      <a href="#buy" class="btn">Claim My Holiday Kit</a>
+      <p>2 free full-size gifts ($90 value) · Free shipping before Dec 25</p>
     </div>
   </div>
 </section>
@@ -574,6 +718,7 @@
     <div class="faq">
       <details><summary>What's in the Holiday Welcome Kit?</summary><p>Your first Ritual order includes Glow daily greens plus a free full-size Glow midday clarity and a free full-size Glow night magnesium ($90 value), with free shipping.</p></details>
       <details><summary>How long does the holiday offer last?</summary><p>The Holiday Welcome Kit is available on Ritual orders placed before December 25, while supplies last.</p></details>
+      <details><summary>When will I feel a difference?</summary><p>Everyone is different. Many women notice calmer afternoons and easier sleep within the first few weeks, with fuller benefits building over 60 to 90 days of daily use. That's why every Ritual order is covered by a 90-day guarantee.*</p></details>
       <details><summary>Can I cancel anytime?</summary><p>Yes. Pause, skip, or cancel from your account at any time. No phone calls, no fees.</p></details>
       <details><summary>Is it safe with caffeine or my medications?</summary><p>Glow contains no caffeine or melatonin. As with any supplement, check with your healthcare provider if you are pregnant, nursing, or taking medication.</p></details>
       <details><summary>What if it doesn't work for me?</summary><p>Every Ritual order is covered by our 90-day money-back guarantee. If you're not happy, we'll refund you.</p></details>
