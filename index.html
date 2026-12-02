@@ -82,18 +82,39 @@
   .thumb.active{border-color:var(--espresso)}
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
-  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 6% 36px}
-  .xmas-pill{background:none;color:var(--accent);font:600 14px/1 var(--sans);padding:0}
+  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 5% 32px;position:relative;overflow:hidden;background:radial-gradient(120% 85% at 50% 0%,#FFFFFF 0%,#FCF5EF 50%,#F5E3D5 100%)}
+  .xmas-pill{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#EBD08F,#C9A050 60%,#B08637);color:var(--espresso);font:600 12.5px/1 var(--sans);padding:7px 13px;border-radius:999px;position:relative;box-shadow:0 6px 16px -8px rgba(176,134,55,.7)}
   .promo h2{font-size:clamp(32px,3.6vw,52px);line-height:1;margin:10px 0 18px;color:var(--espresso)}
   .promo h2 span{display:block;color:var(--gray)}
-  .trio-cap{display:grid;grid-template-columns:repeat(3,1fr);width:92%;margin-top:14px}
-  .trio-cap span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--gray);transition:opacity .3s}
-  .trio-cap b{font-size:14px;font-weight:600;color:var(--espresso)}
   .promo-offer{margin-top:22px;font-size:14px;color:var(--gray)}
   .promo-offer b{color:var(--espresso);font-weight:600}
+  .xmas-pill svg{width:14px;height:14px}
+  .promo > :not(.lights){position:relative}
+  .lights{position:absolute;inset:0;pointer-events:none}
+  .lights i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(233,196,120,.55),rgba(233,196,120,0) 70%);animation:twinkle 5s ease-in-out infinite}
+  .lights i:nth-child(1){width:120px;height:120px;left:-30px;top:-20px}
+  .lights i:nth-child(2){width:70px;height:70px;left:12%;top:16%;animation-delay:1.2s}
+  .lights i:nth-child(3){width:150px;height:150px;right:-40px;top:-30px;animation-delay:.6s}
+  .lights i:nth-child(4){width:60px;height:60px;right:14%;top:20%;animation-delay:2s}
+  .lights i:nth-child(5){width:16px;height:16px;left:22%;top:9%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:.3s}
+  .lights i:nth-child(6){width:12px;height:12px;right:26%;top:7%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:1.7s}
+  .lights i:nth-child(7){width:14px;height:14px;left:8%;top:38%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:2.6s}
+  .lights i:nth-child(8){width:10px;height:10px;right:7%;top:42%;background:radial-gradient(circle,#F3D58E,rgba(243,213,142,0) 70%);animation-delay:3.1s}
+  .lights i:nth-child(9){width:90px;height:90px;left:40%;bottom:-40px;background:radial-gradient(circle,rgba(244,184,154,.45),rgba(244,184,154,0) 70%);animation-delay:1s}
+  @keyframes twinkle{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+  @media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+  .trio figure{position:relative;width:38%;margin:0 -4%}
+  .trio figure:nth-child(2){width:41%}
+  .trio figure img{width:100%;mix-blend-mode:multiply}
+  .trio figure img,.trio figure .gtag{transition:opacity .3s,filter .3s,transform .3s}
+  .gtag{position:absolute;top:10%;left:50%;transform:translateX(-50%);z-index:2;background:var(--espresso);color:var(--white);font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(26,22,23,.5)}
+  .trio-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:94%;margin-top:14px}
+  .trio-cap span{display:flex;flex-direction:column;align-items:center;gap:3px;transition:opacity .3s}
+  .trio-cap b{font-size:12.5px;font-weight:600;color:var(--accent)}
+  .trio-cap strong{font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .trio-cap i{font-style:normal;font-size:12.5px;color:var(--gray);line-height:1.3}
+  .trio-cap em{font-style:normal;font-size:11.5px;font-weight:500;margin-top:5px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
   .trio{display:flex;justify-content:center;align-items:flex-end;width:100%;position:relative}
-  .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
-  .trio img:nth-child(2){width:41%;position:relative;z-index:1}
 
   /* Buy box: spec capsule + problem/result card */
   .labels{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -164,11 +185,10 @@
   .kit-points b{color:var(--espresso);font-weight:600}
 
   /* Focus a step on the hero image */
-  .trio img{transition:opacity .3s,filter .3s,transform .3s}
-  .promo[data-focus] .trio img,.promo[data-focus] .trio-cap span{opacity:.28;filter:grayscale(.5)}
-  .promo[data-focus="1"] .trio img:nth-child(1),.promo[data-focus="2"] .trio img:nth-child(2),.promo[data-focus="3"] .trio img:nth-child(3),
+  .promo[data-focus] .trio figure img,.promo[data-focus] .trio figure .gtag,.promo[data-focus] .trio-cap span{opacity:.28;filter:grayscale(.5)}
+  .promo[data-focus="1"] .trio figure:nth-child(1) img,.promo[data-focus="2"] .trio figure:nth-child(2) img,.promo[data-focus="3"] .trio figure:nth-child(3) img,.promo[data-focus="2"] .trio figure:nth-child(2) .gtag,.promo[data-focus="3"] .trio figure:nth-child(3) .gtag,
   .promo[data-focus="1"] .trio-cap span:nth-child(1),.promo[data-focus="2"] .trio-cap span:nth-child(2),.promo[data-focus="3"] .trio-cap span:nth-child(3){opacity:1;filter:none}
-  .promo[data-focus="1"] .trio img:nth-child(1),.promo[data-focus="2"] .trio img:nth-child(2),.promo[data-focus="3"] .trio img:nth-child(3){transform:translateY(-6px)}
+  .promo[data-focus="1"] .trio figure:nth-child(1) img,.promo[data-focus="2"] .trio figure:nth-child(2) img,.promo[data-focus="3"] .trio figure:nth-child(3) img{transform:translateY(-6px)}
 
   .opt-label,.gift-head,.ba-head,.why-points span,.step .when,.card .time,.p-meta,.xmas-pill,.ribbon,.fix-answer i,.billing i,.trust-label{text-transform:none !important;letter-spacing:-.005em !important}
   /* Price clarity + billing + guarantee */
@@ -209,12 +229,6 @@
   .q-note{margin-top:40px;font-size:11px;color:#8C8280;max-width:640px}
 
   /* ---------- Ritual ---------- */
-  .ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-  .card{background:#F5F5F7;border-radius:28px;padding:36px 28px 0;display:flex;flex-direction:column;text-align:center;align-items:center;overflow:hidden}
-  .card .time{font:600 14px/1.3 var(--sans);color:var(--accent)}
-  .card img{height:230px;width:auto;margin:22px auto 0;mix-blend-mode:multiply}
-  .card h3{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.03em;text-transform:none;margin-top:6px}
-  .card p{color:var(--muted);font-size:13.5px;margin:8px 0 16px}
 
   /* ---------- Problem: typographic day ---------- */
   .daylist{list-style:none;max-width:860px;margin:56px auto 0}
@@ -227,8 +241,6 @@
   .tried-line span{color:var(--gray)}
 
   /* ---------- How it works: dose chips ---------- */
-  .card{position:relative;overflow:hidden}
-  .dose{display:block;font-size:16px;color:var(--gray);margin-top:4px}
 
   /* ---------- Timeline chips ---------- */
 
@@ -253,6 +265,25 @@
   .why-points li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
   .why-points span{font:600 13px/1.3 var(--sans);color:var(--accent);padding-top:1px}
   .why-close{font-size:14px;font-weight:600}
+
+  /* ---------- How it works: segmented switcher ---------- */
+  .seg{display:inline-flex;gap:2px;background:#F5F5F7;border-radius:999px;padding:4px;margin-top:36px}
+  .seg button{border:0;background:none;font:500 15px/1 var(--sans);letter-spacing:-.01em;color:var(--gray);padding:10px 24px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+  .seg button[aria-selected="true"]{background:var(--white);color:var(--espresso);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .tabpanels{margin-top:32px;text-align:left}
+  .tp{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;animation:tpIn .45s ease}
+  .tp[hidden]{display:none}
+  @keyframes tpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.tp{animation:none}}
+  .tp-img{background:#F5F5F7;border-radius:28px;display:grid;place-items:center;aspect-ratio:1.15;overflow:hidden}
+  .tp-img img{width:72%;mix-blend-mode:multiply}
+  .tp-copy .time{font-size:14px;font-weight:600;color:var(--accent)}
+  .tp-copy h3{font-family:var(--display);font-size:clamp(30px,3vw,44px);font-weight:600;letter-spacing:-.035em;margin:6px 0 8px}
+  .tp-lead{font-size:19px;color:var(--gray);letter-spacing:-.01em;margin-bottom:24px}
+  .tp-facts{border-top:1px solid var(--line)}
+  .tp-facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tp-facts dt{font-size:14px;color:var(--gray)}
+  .tp-facts dd{font-size:15px;font-weight:500}
 
   /* ---------- Benefits (before / with Glow) ---------- */
   .ba{margin-top:48px;background:var(--white);border:0;border-radius:24px;padding:8px 32px}
@@ -359,8 +390,9 @@
     .hero-grid{grid-template-columns:1fr;gap:28px}
     .gallery{position:relative;top:0;padding-right:0}
     .buy{border-left:0;padding-left:0}
-    .ritual-grid,.reviews{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
     .why-grid{grid-template-columns:1fr;gap:36px}
+    .tp{grid-template-columns:1fr;gap:24px}
     .q-head{grid-template-columns:1fr;gap:16px}
     .q-grid{grid-template-columns:1fr 1fr}
     .q-grid article:nth-child(3){padding-left:0;border-left:0}
@@ -399,14 +431,18 @@
     .compare{overflow-x:auto}
     .compare table{font-size:12.5px;min-width:500px}
     .compare th,.compare td{padding:12px 10px}
-    .card img{height:190px}
+    .seg button{padding:9px 16px;font-size:14px}
+    .tp-facts div{grid-template-columns:100px 1fr}
+    .tp-lead{font-size:17px}
+    .trio-cap i{font-size:11px}
+    .trio-cap strong{font-size:12.5px}
+    .trio-cap em{font-size:10.5px;padding:2px 7px}
+    .gtag{font-size:9.5px;padding:4px 7px;top:6%}
     .daylist li{grid-template-columns:1fr;row-gap:2px;padding:18px 0}
     .daylist span{grid-column:1;font-size:15px}
     .tried-line{font-size:16px}
     section{padding:84px 0}
     .promo h2{font-size:30px}
-    .trio-cap span{font-size:11.5px}
-    .trio-cap b{font-size:12.5px}
     .box{gap:6px;margin:28px auto 20px;align-items:stretch}
     .plus{align-self:center}
     .box-item{padding:30px 6px 12px;border-radius:12px}
@@ -468,6 +504,7 @@
   <symbol id="i-nomoon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="12" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 12h2.6M14.2 12h2.6" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -510,19 +547,20 @@
       <div class="gallery">
         <div class="stage">
           <div class="view promo active" data-view="bundle">
-            <span class="xmas-pill">Holiday offer</span>
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="xmas-pill"><svg><use href="#i-gift"/></svg>Holiday Edition</span>
             <h2>3 steps.<span>1 calm day.</span></h2>
             <div class="trio">
-              <img src="images/daily-greens.webp" alt="Glow daily greens">
-              <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
-              <img src="images/night-magnesium.webp" alt="Glow night magnesium">
+              <figure><img src="images/daily-greens.webp" alt="Glow daily greens"></figure>
+              <figure><span class="gtag">Free gift</span><img src="images/midday-clarity.webp" alt="Glow midday clarity gummies"></figure>
+              <figure><span class="gtag">Free gift</span><img src="images/night-magnesium.webp" alt="Glow night magnesium"></figure>
             </div>
             <div class="trio-cap">
-              <span><b>Morning</b>Daily Greens</span>
-              <span><b>3 PM</b>Midday Clarity</span>
-              <span><b>Night</b>Night Magnesium</span>
+              <span><b>Morning</b><strong>Daily Greens</strong><i>Calm + less bloat*</i><em>1 scoop</em></span>
+              <span><b>3 PM</b><strong>Midday Clarity</strong><i>Clear head, no caffeine*</i><em>2 gummies</em></span>
+              <span><b>Night</b><strong>Night Magnesium</strong><i>Deep sleep, no melatonin*</i><em>3 capsules</em></span>
             </div>
-            <p class="promo-offer"><b>$90 of gifts, free.</b> With your first Monthly Plan order.</p>
+            <p class="promo-offer"><b>Holiday Welcome Kit:</b> both gifts free ($90 value) + free shipping.</p>
           </div>
           <div class="view solo" data-view="greens">
             <img src="images/daily-greens.webp" alt="Glow daily greens tub">
@@ -707,24 +745,53 @@
     <span class="eyebrow">How it works</span>
     <h2>3 easy steps. <em>1 calm day.</em></h2>
     <p class="lede">One in the morning. One at 3 PM. One at night. That's it. No caffeine. No melatonin.*</p>
-    <div class="ritual-grid">
-      <article class="card" data-n="01">
-        <span class="time">Step 1 · Morning</span>
-        <h3>Daily Greens</h3>
-        <span class="dose">1 scoop in water</span>
-        <img src="images/daily-greens.webp" alt="Glow daily greens">
+    <div class="seg" role="tablist" aria-label="Choose a step">
+      <button type="button" role="tab" id="tab0" aria-controls="panel0" aria-selected="true">Morning</button>
+      <button type="button" role="tab" id="tab1" aria-controls="panel1" aria-selected="false" tabindex="-1">3 PM</button>
+      <button type="button" role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">Night</button>
+    </div>
+    <div class="tabpanels">
+      <article class="tp active" role="tabpanel" id="panel0" aria-labelledby="tab0">
+        <div class="tp-img"><img src="images/daily-greens.webp" alt="Glow daily greens"></div>
+        <div class="tp-copy">
+          <span class="time">Step 1 · 7 AM</span>
+          <h3>Daily Greens</h3>
+          <p class="tp-lead">Calm, steady mornings and less bloat.*</p>
+          <dl class="tp-facts">
+            <div><dt>How</dt><dd>1 scoop in water</dd></div>
+            <div><dt>When</dt><dd>Every morning</dd></div>
+            <div><dt>Helps with</dt><dd>Stress, bloat, dull skin*</dd></div>
+            <div><dt>Good to know</dt><dd>Zero sugar</dd></div>
+          </dl>
+        </div>
       </article>
-      <article class="card" data-n="02">
-        <span class="time">Step 2 · 3 PM</span>
-        <h3>Midday Clarity</h3>
-        <span class="dose">2 gummies</span>
-        <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
+      <article class="tp" role="tabpanel" id="panel1" aria-labelledby="tab1" hidden>
+        <div class="tp-img"><img src="images/midday-clarity.webp" alt="Glow midday clarity"></div>
+        <div class="tp-copy">
+          <span class="time">Step 2 · 3 PM</span>
+          <h3>Midday Clarity</h3>
+          <p class="tp-lead">A clear head through the afternoon.*</p>
+          <dl class="tp-facts">
+            <div><dt>How</dt><dd>2 gummies</dd></div>
+            <div><dt>When</dt><dd>Around 3 PM</dd></div>
+            <div><dt>Helps with</dt><dd>Brain fog, cravings*</dd></div>
+            <div><dt>Good to know</dt><dd>Lion's mane + reishi · zero caffeine</dd></div>
+          </dl>
+        </div>
       </article>
-      <article class="card" data-n="03">
-        <span class="time">Step 3 · Night</span>
-        <h3>Night Magnesium</h3>
-        <span class="dose">3 capsules before bed</span>
-        <img src="images/night-magnesium.webp" alt="Glow night magnesium">
+      <article class="tp" role="tabpanel" id="panel2" aria-labelledby="tab2" hidden>
+        <div class="tp-img"><img src="images/night-magnesium.webp" alt="Glow night magnesium"></div>
+        <div class="tp-copy">
+          <span class="time">Step 3 · 9 PM</span>
+          <h3>Night Magnesium</h3>
+          <p class="tp-lead">Deep sleep, without melatonin.*</p>
+          <dl class="tp-facts">
+            <div><dt>How</dt><dd>3 capsules</dd></div>
+            <div><dt>When</dt><dd>Before bed</dd></div>
+            <div><dt>Helps with</dt><dd>3 AM wake-ups, racing mind*</dd></div>
+            <div><dt>Good to know</dt><dd>Magnesium glycinate · no melatonin</dd></div>
+          </dl>
+        </div>
       </article>
     </div>
   </div>
@@ -970,6 +1037,20 @@
     answer.innerHTML = STEPS[b.dataset.step];
   }));
 
+  // How it works: segmented switcher (arrow keys supported)
+  const tabs = [...document.querySelectorAll('.seg [role="tab"]')];
+  function selectTab(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selectTab(n); n.focus();
+    });
+  });
+
   const sticky = document.getElementById('stickyCta');
   new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(btn);
 
@@ -989,7 +1070,7 @@
 
   // Subtle fade-up on scroll (skipped when the visitor prefers reduced motion)
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const targets = document.querySelectorAll('section:not(.hero) .center, .daylist li, .tried-line, .chart-card, .why-copy, .card, .ba, .q-head, .q-grid article, .compare, .step, .review, .faq, .box-item');
+    const targets = document.querySelectorAll('section:not(.hero) .center, .daylist li, .tried-line, .chart-card, .why-copy, .tabpanels, .ba, .q-head, .q-grid article, .compare, .step, .review, .faq, .box-item');
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
