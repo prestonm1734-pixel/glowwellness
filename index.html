@@ -77,11 +77,13 @@
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
   .thumb{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer;padding:6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
   .thumb img{width:100%;mix-blend-mode:multiply}
-  .thumb.bundle img{width:44%;margin:0 -6%}
+  .thumb.bundle{padding:0;align-items:center;background:#F4EAE8}
+  .thumb.bundle img{width:100%;height:100%;object-fit:cover;margin:0}
+  .thumb.bundle img.old{width:44%;margin:0 -6%}
   .thumb.active{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
 
   /* ---------- Hero image: clinical 24-hour diagram ---------- */
-  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 0;overflow:hidden}
+  .promo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;overflow:hidden;background:#F4EAE8}
   .promo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(181,88,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(181,88,60,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 25%,transparent 80%);pointer-events:none}
   .promo > *{position:relative}
   .promo .garland{position:absolute;width:24%;opacity:.95}
@@ -99,7 +101,13 @@
   .trio::after{content:"";position:absolute;left:6%;right:6%;bottom:3%;height:18px;background:radial-gradient(ellipse at center,rgba(35,31,32,.22),transparent 70%);z-index:-1}
   .trio img{width:38%;margin:0 -4%;mix-blend-mode:multiply}
   .trio img:nth-child(2){width:41%;position:relative;z-index:1}
-  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:88%;margin:10px 0 22px;border-top:1px solid rgba(181,88,60,.22)}
+  .photo{position:relative;align-self:stretch;line-height:0}
+  .photo > img{width:100%;height:auto;display:block}
+  .photo-ben{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 6px;padding:0 4%}
+  .photo-ben li{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid rgba(181,88,60,.18);border-radius:999px;padding:6px 12px 6px 9px;font-size:12.5px;font-weight:600;color:var(--espresso)}
+  .photo-ben .ck{width:12px;height:12px;margin:0;color:#B5583C}
+  .specs em{font-style:normal;font-size:11px;font-weight:500;margin-top:6px;align-self:center;background:var(--white);border:1px solid rgba(181,88,60,.2);border-radius:999px;padding:3px 9px}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);width:90%;margin:4px 0 20px;border-top:1px solid rgba(181,88,60,.22)}
   .specs div{padding:12px 6px 0;display:flex;flex-direction:column;gap:2px}
   .specs div + div{border-left:1px solid rgba(181,88,60,.16)}
   .specs i{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#B5583C;margin-bottom:4px}
@@ -408,6 +416,10 @@
   }
   @media (max-width: 640px){
     .wrap,.wrap-wide{padding:0 16px}
+    .photo-ben{gap:5px}
+    .photo-ben li{font-size:10.5px;padding:4px 8px 4px 6px;gap:4px}
+    .specs em{font-size:10px;padding:2px 7px}
+    .specs span{font-size:10.5px}
     .announce{font-size:11px;padding:7px 12px}
     .announce b{display:block;margin:0 0 1px;font-size:10.5px}
     .announce span{font-size:11px}
@@ -563,31 +575,23 @@
       <div class="gallery">
         <div class="stage">
           <div class="view promo active" data-view="bundle">
-            <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
-            <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
-            <div class="p-meta"><span>Glow / 24-Hour Ritual</span><span class="xmas-pill">Holiday Offer</span></div>
-            <h2>3 Steps. 1 Calm Day.</h2>
-                        <div class="trio-wrap">
-              <svg class="arc" viewBox="0 0 600 200" aria-hidden="true">
-                <path class="arc-line" d="M30,190 A270,170 0 0 1 570,190"/>
-                <g class="arc-pt"><circle cx="114" cy="67" r="5"/><text x="114" y="48">7 AM</text></g>
-                <g class="arc-pt"><circle cx="300" cy="20" r="5"/><text x="300" y="8">3 PM</text></g>
-                <g class="arc-pt"><circle cx="486" cy="67" r="5"/><text x="486" y="48">9 PM</text></g>
-              </svg>
-              <div class="trio">
-                <img src="images/daily-greens.webp" alt="Glow daily greens">
-                <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
-                <img src="images/night-magnesium.webp" alt="Glow night magnesium">
-              </div>
+            <div class="photo">
+              <img src="images/hero-kit.webp" alt="Glow daily greens with a scoop of greens powder, plus free Midday Clarity gummies and Night Magnesium in the Wellness Kit">
             </div>
+            <ul class="photo-ben" aria-label="Benefits">
+              <li><svg class="ck"><use href="#i-check"/></svg>Calmer mornings*</li>
+              <li><svg class="ck"><use href="#i-check"/></svg>Less bloat*</li>
+              <li><svg class="ck"><use href="#i-check"/></svg>Clear 3 PM focus*</li>
+              <li><svg class="ck"><use href="#i-check"/></svg>Deeper sleep*</li>
+            </ul>
             <div class="specs">
-              <div><i>01 · 7 AM</i><b>Daily Greens</b><span>Calm + less bloat</span></div>
-              <div><i>02 · 3 PM</i><b>Midday Clarity</b><span>Clear head</span></div>
-              <div><i>03 · 9 PM</i><b>Night Magnesium</b><span>Deep sleep</span></div>
+              <div><i>01 · 7 AM</i><b>Daily Greens</b><span>Calm mornings, less bloat*</span><em>1 scoop in water</em></div>
+              <div><i>02 · 3 PM</i><b>Midday Clarity</b><span>Clear head, no caffeine*</span><em>2 gummies</em></div>
+              <div><i>03 · 9 PM</i><b>Night Magnesium</b><span>Deep sleep, no melatonin*</span><em>3 capsules</em></div>
             </div>
             <div class="offer-band">
               <span class="ob-tag">Holiday Welcome Kit</span>
-              <span class="ob-main">$90 of gifts, free</span>
+              <span class="ob-main">Free shipping · Ends Dec 25</span>
               <span class="ob-price"><b>$59</b>/mo · $1.97 a day</span>
             </div>
           </div>
@@ -611,7 +615,7 @@
           </div>
         </div>
         <div class="thumbs" aria-label="Product images">
-          <button class="thumb bundle active" data-target="bundle" aria-label="All 3 steps"><img src="images/daily-greens.webp" alt=""><img src="images/midday-clarity.webp" alt=""><img src="images/night-magnesium.webp" alt=""></button>
+          <button class="thumb bundle active" data-target="bundle" aria-label="Daily Greens + free Wellness Kit"><img src="images/hero-kit.webp" alt=""></button>
           <button class="thumb" data-target="greens" aria-label="Step 1: Daily greens"><img src="images/daily-greens.webp" alt=""></button>
           <button class="thumb" data-target="clarity" aria-label="Step 2: Midday clarity"><img src="images/midday-clarity.webp" alt=""></button>
           <button class="thumb" data-target="magnesium" aria-label="Step 3: Night magnesium"><img src="images/night-magnesium.webp" alt=""></button>
