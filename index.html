@@ -109,7 +109,7 @@
   .eyebrow-pill{display:inline-block;background:var(--apricot);color:var(--espresso);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .ptitle{font-size:clamp(28px,2.6vw,38px);line-height:1.06;margin:12px 0 10px;color:var(--espresso);letter-spacing:-.03em}
   .pdesc{font-size:14.5px;line-height:1.6;color:#4A4243;max-width:560px}
-  .claims{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 26px;font-size:12.5px;font-weight:500}
+  .claims{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 26px;color:var(--muted);font-size:12.5px;font-weight:500}
   .claims li{display:flex;align-items:center;gap:6px}
   .claims .ck{width:13px;height:13px;margin:0;color:var(--cranberry)}
   .countdown{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;font-weight:500;padding:10px 0;margin-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -226,16 +226,30 @@
   .why-points span{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cranberry);padding-top:3px}
   .why-close{font-size:14px;font-weight:600}
 
-  /* ---------- Benefits ---------- */
-  .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:44px}
-  .benefit{border-top:1px solid var(--line-strong);padding:24px 0 30px;display:flex;flex-direction:column}
-  .benefit .num{font-size:11px;font-weight:600;color:var(--cranberry);letter-spacing:.08em;font-variant-numeric:tabular-nums}
-  .benefit h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
-  .benefit p{color:var(--muted);font-size:14px;flex:1}
-  .benefit .via{margin-top:14px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--espresso)}
-  .benefit .via::before{content:"via ";color:var(--muted);font-weight:500}
+  /* ---------- Benefits (before / with Glow) ---------- */
+  .ba{margin-top:44px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:6px 28px}
+  .ba-row{display:grid;grid-template-columns:1fr 40px 1.5fr 150px;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .ba-row:last-child{border-bottom:0}
+  .ba-head{padding:14px 0 12px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .ba-head span:nth-child(3){color:var(--cranberry)}
+  .before{font-size:14px;color:var(--muted)}
+  .arr{color:var(--cranberry);font-size:16px;text-align:center}
+  .after b{display:block;font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.015em}
+  .after small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .ba-row .via{justify-self:end;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--hero);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .ba-head span:last-child{justify-self:end}
   .mid-cta{text-align:center;margin-top:36px}
   .mid-cta p{font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* Hero image callouts + buy-box benefit tiles */
+  .callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:92%;margin:4px 0 18px;position:relative}
+  .callouts span{justify-self:center;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px 5px 6px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 4px 10px -6px rgba(35,31,32,.25)}
+  .callouts i{font-style:normal;background:var(--cranberry);color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 7px}
+  .fixes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 12px}
+  .fix{display:flex;gap:10px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .fix .ck{width:18px;height:18px;margin:0;padding:3px;border-radius:50%;background:var(--hero);color:var(--cranberry);flex:none}
+  .fix small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+  .fix b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;margin-top:1px}
 
   /* ---------- Compare ---------- */
   .compare{margin-top:44px;border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
@@ -317,7 +331,6 @@
     .q-grid{grid-template-columns:1fr 1fr}
     .q-grid article:nth-child(3){padding-left:0;border-left:0}
     .q-grid article:nth-child(n+3){border-top:1px solid #3A3334}
-    .benefit-grid{grid-template-columns:1fr 1fr;gap:0 28px}
     .timeline{grid-template-columns:1fr;gap:40px}
     .timeline::before{display:none}
     .sticky-name{display:none}
@@ -347,7 +360,20 @@
     .compare table{font-size:12.5px;min-width:500px}
     .compare th,.compare td{padding:12px 10px}
     .card img{height:160px}
-    .benefit-grid{grid-template-columns:1fr}
+    .ba{padding:4px 16px}
+    .ba-head{display:none}
+    .ba-row{grid-template-columns:1fr auto;grid-template-areas:"before via" "after after";gap:4px 10px;padding:16px 0}
+    .before{grid-area:before;font-size:12px}
+    .before::before{content:"Before: "}
+    .arr{display:none}
+    .after{grid-area:after}
+    .ba-row .via{grid-area:via;font-size:9px;padding:4px 8px}
+    .callouts{width:100%;gap:4px}
+    .callouts span{font-size:10px;padding:4px 8px 4px 4px;gap:4px}
+    .callouts i{font-size:8px;padding:2px 5px}
+    .fixes{grid-template-columns:1fr 1fr}
+    .fix{padding:10px;gap:8px}
+    .fix b{font-size:12.5px}
     .badges li{font-size:10px}
     .b-ic{width:38px;height:38px}
     .tcard{padding:12px;gap:10px}
@@ -449,6 +475,11 @@
               <img src="images/midday-clarity.webp" alt="Glow midday clarity gummies">
               <img src="images/night-magnesium.webp" alt="Glow night magnesium">
             </div>
+            <div class="callouts">
+              <span><i>AM</i>Calm + debloat</span>
+              <span><i>3 PM</i>Clear focus</span>
+              <span><i>PM</i>Deep sleep</span>
+            </div>
             <div class="split"><b>$59 A MONTH</b><span>$1.97 / DAY</span></div>
             <div class="kit-head">Free $90 Holiday Welcome Kit.</div>
             <div class="promo-gifts">
@@ -498,11 +529,16 @@
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
         <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin. Morning greens, 3 PM clarity gummies, and night magnesium in one daily ritual.*</p>
 
+        <div class="fixes">
+          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Instead of wired mornings</small><b>Calm, steady energy</b></span></div>
+          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Instead of holiday bloat</small><b>A lighter, flatter feel</b></span></div>
+          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Instead of 3 PM brain fog</small><b>Clear, focused afternoons</b></span></div>
+          <div class="fix"><svg class="ck"><use href="#i-check"/></svg><span><small>Instead of 3 AM wake-ups</small><b>Deep, unbroken sleep</b></span></div>
+        </div>
         <ul class="claims">
           <li><svg class="ck"><use href="#i-check"/></svg>Zero caffeine</li>
           <li><svg class="ck"><use href="#i-check"/></svg>Zero melatonin</li>
           <li><svg class="ck"><use href="#i-check"/></svg>Zero sugar greens</li>
-          <li><svg class="ck"><use href="#i-check"/></svg>90-day guarantee</li>
         </ul>
 
         <div class="opt-label">Select flavor:</div>
@@ -683,16 +719,17 @@
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">The benefits</span>
-      <h2>What changes <em>when your rhythm does.</em></h2>
+      <h2>From running on stress <em>to running on rhythm.</em></h2>
       <p class="lede">Small, daily support at the three moments that matter, adding up to how you feel all day.*</p>
     </div>
-    <div class="benefit-grid">
-      <article class="benefit"><span class="num">01</span><h3>Calmer mornings</h3><p>Wake up steady instead of wired, and start the day without needing three coffees to feel human.*</p><span class="via">Daily greens</span></article>
-      <article class="benefit"><span class="num">02</span><h3>Less bloat</h3><p>Feel lighter after meals, even in party season, with digestive support in every morning scoop.*</p><span class="via">Daily greens</span></article>
-      <article class="benefit"><span class="num">03</span><h3>Clear afternoons</h3><p>Stay sharp through 3 PM with lion's mane and reishi, and skip the second latte and the crash after it.*</p><span class="via">Midday clarity</span></article>
-      <article class="benefit"><span class="num">04</span><h3>Steadier mood</h3><p>Fewer stress spikes and more patience for the people and the to-do list in front of you.*</p><span class="via">The full ritual</span></article>
-      <article class="benefit"><span class="num">05</span><h3>Deeper sleep</h3><p>Fall asleep more easily and stay asleep past 3 AM, without melatonin or a groggy morning.*</p><span class="via">Night magnesium</span></article>
-      <article class="benefit"><span class="num">06</span><h3>A visible glow</h3><p>When sleep and stress improve, it shows: brighter, more rested-looking skin.*</p><span class="via">The full ritual</span></article>
+    <div class="ba" role="table" aria-label="Before and with Glow">
+      <div class="ba-row ba-head" role="row"><span role="columnheader">Before</span><span aria-hidden="true"></span><span role="columnheader">With Glow</span><span role="columnheader">Powered by</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">Wired, foggy mornings</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>Calmer mornings</b><small>Wake up steady instead of wired, without three coffees.*</small></span><span class="via" role="cell">Daily greens</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">Holiday bloat</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>Less bloat</b><small>Feel lighter after meals, even in party season.*</small></span><span class="via" role="cell">Daily greens</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">3 PM brain fog</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>Clear afternoons</b><small>Sharp focus without a second latte or the crash after it.*</small></span><span class="via" role="cell">Midday clarity</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">Stress spikes, short fuse</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>Steadier mood</b><small>More patience for the people and the to-do list in front of you.*</small></span><span class="via" role="cell">The full ritual</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">3 AM wake-ups</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>Deeper sleep</b><small>Fall asleep easier and stay asleep, without melatonin.*</small></span><span class="via" role="cell">Night magnesium</span></div>
+      <div class="ba-row" role="row"><span class="before" role="cell">Tired, dull skin</span><span class="arr" aria-hidden="true">&rarr;</span><span class="after" role="cell"><b>A visible glow</b><small>When sleep and stress improve, it shows.*</small></span><span class="via" role="cell">The full ritual</span></div>
     </div>
     <div class="mid-cta">
       <a href="#buy" class="btn">Claim My Holiday Kit</a>
