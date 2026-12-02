@@ -90,7 +90,6 @@
   .p-meta{display:flex;justify-content:center;align-items:center;gap:14px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
   .xmas-pill{background:var(--cranberry);color:var(--white);font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
   .promo h2{font-size:clamp(28px,3vw,44px);line-height:1;margin:18px 0 8px;color:var(--espresso);letter-spacing:-.035em}
-  .p-sub{font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cranberry)}
   .trio-wrap{position:relative;width:92%;margin-top:30px;padding-top:9%}
   .arc{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible}
   .arc-line{fill:none;stroke:var(--cranberry);stroke-width:1;stroke-dasharray:2 5;opacity:.6}
@@ -130,27 +129,13 @@
   .proof .st{color:var(--cranberry);letter-spacing:1.5px;font-size:13px}
   .proof a{text-decoration:none}
   .proof .sep{width:1px;height:16px;background:var(--line-strong);margin:0 6px}
-  .kit-badge{display:flex;align-items:center;gap:14px;margin:16px 0 20px}
-  .laurel{flex:none;display:flex;align-items:center;gap:6px;color:var(--cranberry-dark)}
-  .laurel svg{width:16px;height:48px;flex:none}
-  .laurel svg.flip{transform:scaleX(-1)}
-  .laurel span{font-family:var(--display);font-weight:500;font-size:13.5px;line-height:1.1;text-align:center;letter-spacing:-.01em}
-  .kit-badge p{font-size:12.5px;line-height:1.5;color:#3E3637}
-  .kit-badge i{color:var(--muted)}
-  .kit-badge a{text-decoration:underline;text-underline-offset:3px}
   .eyebrow-pill{display:inline-block;background:var(--apricot);color:var(--espresso);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .ptitle{font-size:clamp(28px,2.6vw,38px);line-height:1.06;margin:12px 0 10px;color:var(--espresso);letter-spacing:-.03em}
   .pdesc{font-size:14.5px;line-height:1.6;color:#4A4243;max-width:560px}
   .countdown{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;font-weight:500;padding:10px 0;margin-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .clock{color:var(--muted);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
   .clock b{color:var(--cranberry);font-weight:600}
-  .gift em{display:block;font-style:normal;font-weight:600;color:var(--cranberry);margin-top:2px}
   .opt-label{font:500 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:var(--muted)}
-  .flavors{display:flex;gap:8px;margin-bottom:20px}
-  .flavor{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--espresso);border-radius:10px;background:var(--white);padding:6px 16px 6px 6px;font-size:13px}
-  .flavor img{width:36px;height:36px;object-fit:cover;border-radius:6px;background:var(--blush);mix-blend-mode:multiply}
-  .flavor b{display:block;font-size:13px;font-weight:600}
-  .flavor small{color:var(--muted);font-size:11.5px}
 
   .plan{position:relative;display:block;border:1px solid var(--line-strong);border-radius:12px;background:var(--white);margin-bottom:12px;cursor:pointer;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
   .plan input{position:absolute;opacity:0;pointer-events:none}
@@ -173,30 +158,34 @@
   .gift img{height:52px;width:auto;margin:0 auto 4px;mix-blend-mode:multiply}
   .gift .ship{height:52px;display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:500;color:var(--espresso);margin-bottom:4px}
   .gift s{display:block;font-weight:700;color:var(--cranberry);margin-top:2px}
+  .gift em{display:block;font-style:normal;font-weight:600;color:var(--cranberry);margin-top:2px}
   .plan:has(input:checked){border-color:var(--espresso);box-shadow:0 0 0 .5px var(--espresso)}
   .plan:has(input:checked) .radio{border:5px solid var(--cranberry)}
   .plan:has(input:checked) .plan-details{display:block}
   .plan:focus-within{outline:2px solid var(--gold);outline-offset:3px}
   .cta{width:100%;height:52px;font-size:12px;margin-top:4px}
 
-  /* Trust stack under CTA */
-  .trust-wrap{margin-top:18px}
-  .trust-label{text-align:center;font:500 10px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
-  .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  /* Price clarity + billing + guarantee */
+  .due{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px 0;font-size:13px;font-weight:600}
+  .due s{color:var(--muted);font-weight:400;margin-right:8px;font-size:13px}
+  .due b{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em}
+  .save-line{font-size:12px;color:var(--cranberry);font-weight:500;padding:0 2px 10px;text-align:right}
+  .save-line.muted{color:var(--muted)}
+  .billing{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 12px;position:relative}
+  .billing::before{content:"";position:absolute;top:5px;left:8%;right:8%;height:1px;background:var(--line-strong)}
+  .billing li{position:relative;text-align:center;padding-top:16px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .billing li::before{content:"";position:absolute;top:1px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--white);border:1.5px solid var(--cranberry)}
+  .billing li:first-child::before{background:var(--cranberry)}
+  .billing i{display:block;font:500 9.5px/1.2 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--espresso);margin-bottom:3px}
+  .billing[hidden]{display:none}
+  .guarantee-row{display:flex;gap:12px;align-items:center;background:#FFF8EC;border:1px solid #F1E3C6;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:#4A4243;margin-bottom:16px}
+  .guarantee-row b{color:var(--espresso);font-weight:600}
+  .tc-ic{flex:none;width:22px;height:22px;color:var(--cranberry)}
+  .badges{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
   .badges li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:11px;font-weight:600;line-height:1.3}
   .b-ic{width:44px;height:44px;border-radius:50%;background:var(--white);border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--cranberry)}
   .b-ic svg{width:21px;height:21px}
-  .tcard{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;text-decoration:none;font-size:12.5px;line-height:1.45;transition:border-color .2s}
-  a.tcard:hover{border-color:var(--line-strong)}
-  .tcard.warm{background:#FFF8EC;border-color:#F1E3C6}
   .tc-ic{flex:none;width:22px;height:22px;color:var(--cranberry)}
-  .tc-body{flex:1;color:#4A4243}
-  .tc-body b{color:var(--espresso);font-weight:600;font-size:13px}
-  .tc-body small{display:block;font-size:12px;color:var(--muted)}
-  .tc-tag{display:inline-block;background:var(--hero);border:1px solid var(--line);border-radius:4px;font-size:9.5px;font-weight:600;letter-spacing:.1em;padding:1px 6px;margin-left:4px;vertical-align:1px;color:var(--espresso)}
-  .tc-link{flex:none;font-size:12px;font-weight:500;color:var(--cranberry)}
-  .assure{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
-  .assure b{font-size:11.5px;font-weight:600}
 
   /* ---------- Quality ---------- */
   .quality{background:var(--espresso);color:var(--oat)}
@@ -365,7 +354,6 @@
     .topbar .wrap-wide{height:54px}
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
-    .kit-badge p{font-size:12px}
     .fix-pills{grid-template-columns:1fr}
     .stat-pills{gap:6px}
     .stat-pills li{font-size:12px;padding-right:11px}
@@ -398,8 +386,6 @@
     .ba-row .via{grid-area:via;font-size:9px;padding:4px 8px}
     .badges li{font-size:10px}
     .b-ic{width:38px;height:38px}
-    .tcard{padding:12px;gap:10px}
-    .tc-link{display:none}
     .q-grid{grid-template-columns:1fr}
     .q-grid article,.q-grid article + article{padding:22px 0 6px;border-left:0}
     .q-grid article + article{border-top:1px solid #3A3334}
@@ -427,7 +413,6 @@
     <radialGradient id="goldBall" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3C9"/><stop offset=".45" stop-color="#D9B15C"/><stop offset="1" stop-color="#8C6420"/></radialGradient>
     <radialGradient id="berry" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8A8A"/><stop offset=".45" stop-color="#C4202B"/><stop offset="1" stop-color="#6A0E14"/></radialGradient>
   </defs>
-<symbol id="laurel" viewBox="6 4 22 64"><g fill="currentColor"><ellipse cx="25.0" cy="59.6" rx="2.6" ry="6" transform="rotate(230 25.0 59.6)"/><ellipse cx="17.1" cy="53.9" rx="2.6" ry="6" transform="rotate(252 17.1 53.9)"/><ellipse cx="11.9" cy="45.7" rx="2.6" ry="6" transform="rotate(273 11.9 45.7)"/><ellipse cx="10.0" cy="36.2" rx="2.6" ry="6" transform="rotate(294 10.0 36.2)"/><ellipse cx="11.7" cy="26.7" rx="2.6" ry="6" transform="rotate(316 11.7 26.7)"/><ellipse cx="16.8" cy="18.4" rx="2.6" ry="6" transform="rotate(338 16.8 18.4)"/><ellipse cx="24.6" cy="12.6" rx="2.6" ry="6" transform="rotate(359 24.6 12.6)"/></g></symbol>
   <symbol id="i-facility" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -492,8 +477,7 @@
             <svg class="garland tr" aria-hidden="true"><use href="#garland"/></svg>
             <div class="p-meta"><span>Glow / 24-Hour Ritual</span><span class="xmas-pill">Holiday Offer</span></div>
             <h2>3 Steps. 1 Calm Day.</h2>
-            <p class="p-sub">AM · 3 PM · PM &nbsp;—&nbsp; 0 caffeine &nbsp;—&nbsp; 0 melatonin</p>
-            <div class="trio-wrap">
+                        <div class="trio-wrap">
               <svg class="arc" viewBox="0 0 600 200" aria-hidden="true">
                 <path class="arc-line" d="M30,190 A270,170 0 0 1 570,190"/>
                 <g class="arc-pt"><circle cx="114" cy="67" r="5"/><text x="114" y="48">7 AM</text></g>
@@ -549,14 +533,9 @@
         <!-- PLACEHOLDER: replace rating and review count with real numbers -->
         <div class="proof"><span class="st" aria-label="5 out of 5 stars">★★★★★</span><b>4.9</b> from <a href="#reviews">2,400+ reviews</a><span class="sep"></span>Made for women 35–58</div>
 
-        <div class="kit-badge">
-          <div class="laurel"><svg aria-hidden="true"><use href="#laurel"/></svg><span>Holiday<br>Welcome Kit</span><svg class="flip" aria-hidden="true"><use href="#laurel"/></svg></div>
-          <p><b>Get 2 full-size gifts free</b> ($90 value) with your first order.<br><i>Free shipping too. Ends Dec 25.</i><br><a href="#plans">See what you get</a></p>
-        </div>
-
         <span class="eyebrow-pill">Limited Holiday Welcome Kit</span>
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
-        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin. Just 3 easy steps: greens in the morning, gummies at 3 PM, and magnesium at night.*</p>
+        <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.*</p>
 
         <ul class="stat-pills" aria-label="What's in it">
           <li><b>3</b>easy steps</li>
@@ -564,18 +543,13 @@
           <li><b>0</b>melatonin</li>
           <li><b>0</b>sugar <span>(greens)</span></li>
         </ul>
-        <p class="opt-label">What Glow helps fix</p>
+        <p class="opt-label">What Glow helps with*</p>
         <ul class="fix-pills">
-          <li><s>Stressed mornings</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Wake up calm</b></li>
+          <li><s>Stressed mornings</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel calmer</b></li>
           <li><s>Bloated belly</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Feel lighter</b></li>
-          <li><s>3 PM brain fog</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Think clearly</b></li>
-          <li><s>Up at 3 AM</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Sleep all night</b></li>
+          <li><s>3 PM brain fog</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Think clearer</b></li>
+          <li><s>Up at 3 AM</s><span class="to" aria-label="becomes">&rarr;</span><b><svg class="ck"><use href="#i-check"/></svg>Sleep deeper</b></li>
         </ul>
-
-        <div class="opt-label">Flavor:</div>
-        <div class="flavors">
-          <div class="flavor"><img src="images/daily-greens.webp" alt=""><span><b>Original</b><small>No sugar · light and fresh</small></span></div>
-        </div>
 
         <div class="countdown" id="countdown">
           <span>Holiday deal ends Dec 25</span>
@@ -593,7 +567,7 @@
             <div class="plan-sub"><span>$59 each month · Stop anytime</span><b>$1.97 a day</b></div>
             <div class="plan-details">
               <ul>
-                <li><svg class="ck"><use href="#i-check"/></svg><span><b>Daily Greens</b> every month (30 scoops)</span></li>
+                <li><svg class="ck"><use href="#i-check"/></svg><span><b>Daily Greens</b>, Original flavor (30 scoops)</span></li>
                 <li><svg class="ck"><use href="#i-check"/></svg><span><b>2 full-size gifts free</b> on your first order ($90 value)</span></li>
                 <li><svg class="ck"><use href="#i-check"/></svg><span>Free shipping. Skip or stop anytime.</span></li>
               </ul>
@@ -620,28 +594,29 @@
             </div>
           </label>
 
+          <div class="due">
+            <span>Due today</span>
+            <span><s id="dueWas">$169</s><b id="dueNow">$59</b></span>
+          </div>
+          <p class="save-line" id="saveLine">You save $110 today. 2 full-size gifts included.</p>
           <button class="btn cta" id="ctaBtn" type="submit">Get My Holiday Kit · $59/mo</button>
         </form>
 
-        <div class="trust-wrap">
-          <p class="trust-label">Made safe. Made right.</p>
-          <ul class="badges">
-            <li><span class="b-ic"><svg><use href="#i-facility"/></svg></span>FDA-registered<br>facility</li>
-            <li><span class="b-ic"><svg><use href="#i-shield"/></svg></span>Strict safety<br>rules (GMP)</li>
-            <li><span class="b-ic"><svg><use href="#i-flask"/></svg></span>Lab report<br>(COA)</li>
-            <li><span class="b-ic"><svg><use href="#i-leaf"/></svg></span>No caffeine<br>or melatonin</li>
-          </ul>
-          <a class="tcard" href="#quality">
-            <svg class="tc-ic"><use href="#i-dcheck"/></svg>
-            <span class="tc-body"><b>Lab-checked</b> <span class="tc-tag">COA</span><small>Every product comes with a lab report.</small></span>
-            <span class="tc-link">How it's made &rarr;</span>
-          </a>
-          <div class="tcard warm">
-            <svg class="tc-ic"><use href="#i-return"/></svg>
-            <span class="tc-body"><b>Try it for 90 days.</b> If you don't love it, get your money back.</span>
-          </div>
-          <p class="assure"><b>90-day money back</b><b>Free shipping</b><b>Stop anytime</b></p>
+        <ol class="billing" id="billing" aria-label="How billing works">
+          <li><i>Today</i><span>$59 + 2 free gifts</span></li>
+          <li><i>Every 30 days</i><span>$59, free shipping</span></li>
+          <li><i>Anytime</i><span>Skip or cancel online</span></li>
+        </ol>
+        <div class="guarantee-row">
+          <svg class="tc-ic"><use href="#i-return"/></svg>
+          <span><b>90-day money-back guarantee.</b> Try Glow for 90 days. If you don't love it, get your money back.</span>
         </div>
+        <ul class="badges" aria-label="Quality">
+          <li><span class="b-ic"><svg><use href="#i-facility"/></svg></span>FDA-registered<br>facility</li>
+          <li><span class="b-ic"><svg><use href="#i-shield"/></svg></span>Strict safety<br>rules (GMP)</li>
+          <li><span class="b-ic"><svg><use href="#i-flask"/></svg></span>Lab report<br>(COA)</li>
+          <li><span class="b-ic"><svg><use href="#i-leaf"/></svg></span>No caffeine<br>or melatonin</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -922,8 +897,10 @@
   const sel = document.getElementById('stickySelect');
   const sBtn = document.getElementById('stickyBtn');
   const COPY = {
-    ritual: { cta: 'Get My Holiday Kit · $59/mo', sticky: 'Get Kit · $59/mo', title: 'Monthly · Save 25%', sub: '$1.97 a day · free gifts' },
-    single: { cta: 'Buy Once · $79', sticky: 'Buy Once · $79', title: 'Buy Once', sub: '$2.63 a day · no gifts' }
+    ritual: { cta: 'Get My Holiday Kit · $59/mo', sticky: 'Get Kit · $59/mo', title: 'Monthly · Save 25%', sub: '$1.97 a day · free gifts',
+              was: '$169', now: '$59', save: 'You save $110 today. 2 full-size gifts included.', billing: true },
+    single: { cta: 'Buy Once · $79', sticky: 'Buy Once · $79', title: 'Buy Once', sub: '$2.63 a day · no gifts',
+              was: '', now: '$79', save: 'No free gifts with a one-time buy.', billing: false }
   };
   function setPlan(v){
     document.querySelector(`input[name="plan"][value="${v}"]`).checked = true;
@@ -932,6 +909,12 @@
     btn.textContent = c.cta; sBtn.textContent = c.sticky;
     document.getElementById('pickTitle').textContent = c.title;
     document.getElementById('pickSub').textContent = c.sub;
+    document.getElementById('dueWas').textContent = c.was;
+    document.getElementById('dueNow').textContent = c.now;
+    const save = document.getElementById('saveLine');
+    save.textContent = c.save;
+    save.classList.toggle('muted', !c.billing);
+    document.getElementById('billing').hidden = !c.billing;
   }
   document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', e => setPlan(e.target.value)));
   sel.addEventListener('change', e => setPlan(e.target.value));
