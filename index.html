@@ -112,11 +112,11 @@
   .ob-price b{font-weight:700;font-size:13px}
 
   /* Buy box: spec capsule + problem/result card */
-  .spec-pill{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:9px 8px;margin:18px 0 24px}
-  .spec-pill li{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:0 6px}
-  .spec-pill li + li{border-left:1px solid var(--line)}
-  .spec-pill b{font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.02em;line-height:1}
-  .spec-pill span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .labels{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 24px}
+  .labels li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 6px 12px;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-align:center;line-height:1.2}
+  .labels svg{width:22px;height:22px;color:var(--cranberry)}
+  .labels em{font-style:normal;text-transform:none;letter-spacing:.02em}
+  .labels small{display:block;margin-top:2px;font-size:9.5px;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
   .fix-card{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .fix-card button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s,box-shadow .2s}
   .fix-card button:nth-child(-n+2){border-top:0}
@@ -414,10 +414,10 @@
     .wordmark{font-size:25px}
     .topbar .btn{padding:8px 13px;font-size:9.5px}
     .kit-points{font-size:12px}
-    .spec-pill{border-radius:16px;padding:10px 4px}
-    .spec-pill li{flex-direction:column;align-items:center;gap:3px;padding:0 4px;text-align:center}
-    .spec-pill span{font-size:10.5px;white-space:normal;line-height:1.2}
     .fix-card{grid-template-columns:1fr}
+    .labels{grid-template-columns:repeat(2,1fr)}
+    .labels li{flex-direction:row;justify-content:flex-start;gap:10px;padding:11px 12px;text-align:left}
+    .labels svg{flex:none;width:20px;height:20px}
     .fix-card button:nth-child(2){border-top:1px solid var(--line)}
     .fix-card button:nth-child(odd){border-right:0}
     .promo .garland{width:30%}
@@ -501,6 +501,10 @@
   <symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5zM16 3v3M14.5 4.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-nocoffee" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nomoon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5zM3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="12" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 12h2.6M14.2 12h2.6" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="garland" viewBox="-20 -30 380 320">
 <path d="M0,10Q150,40 330,30M0,60Q110,140 250,210M10,0Q60,110 90,260M120,40Q200,90 230,150M150,30Q230,0 290,-10M40,100Q30,180 10,250" stroke="#5B3A22" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -627,11 +631,11 @@
         <h1 class="ptitle">Glow: The 24-Hour Ritual</h1>
         <p class="pdesc">Survive December stress, holiday bloat, and 3:00 AM wake-ups, without extra caffeine or melatonin.*</p>
 
-        <ul class="spec-pill" aria-label="What's in it">
-          <li><b>3</b><span>steps</span></li>
-          <li><b>0</b><span>caffeine</span></li>
-          <li><b>0</b><span>melatonin</span></li>
-          <li><b>0</b><span>sugar in greens</span></li>
+        <ul class="labels" aria-label="Clean formula">
+          <li><svg><use href="#i-nocoffee"/></svg><span>Caffeine-free</span></li>
+          <li><svg><use href="#i-nomoon"/></svg><span>Melatonin-free</span></li>
+          <li><svg><use href="#i-cube"/></svg><span><em>0g</em> sugar<small>in greens</small></span></li>
+          <li><svg><use href="#i-steps"/></svg><span>3 simple steps</span></li>
         </ul>
         <p class="opt-label">What Glow helps with*</p>
         <div class="fix-card">
